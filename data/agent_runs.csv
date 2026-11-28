@@ -1,0 +1,4 @@
+agent,principle,run_date,status,minutes,tokens,tool_calls,self_check
+Operable agent,Operable,2026-11-28,Completed,10.5,174641,27,"No errors, no sideways scroll at 390px, light and dark"
+Understandable agent,Understandable,2026-11-28,Completed,7.0,109352,14,"No errors, no sideways scroll at 390px"
+Robust agent,Robust,2026-11-28,Completed,6.5,116026,21,"No errors, no sideways scroll at 390px, light and dark"
