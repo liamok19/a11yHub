@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCAG Robust Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lab.css">
+<link rel="stylesheet" href="css/robust.css">
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <p class="eyebrow"><a href="index.html">a11yHub</a> · WCAG 2.2 · Principle 4</p>
+  <h1>Robust</h1>
+  <p class="lede">Your page is only as good as what browsers and assistive technology can read out of its code. Robust has 2 active criteria plus 1 obsolete, all in one guideline. Both active criteria get deep benches below, with a live accessibility tree and a simulated screen reader.</p>
+  <nav aria-label="Guidelines on this page">
+    <ul class="jump">
+      <li><a href="#g-4-1"><b>4.1</b>Compatible</a></li>
+      <li><a href="#sc-4-1-1"><b>4.1.1</b>Parsing (obsolete)</a></li>
+      <li><a href="#sc-4-1-2"><b>4.1.2</b>Name, Role, Value</a></li>
+      <li><a href="#sc-4-1-3"><b>4.1.3</b>Status Messages</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ================= 4.1 ================= -->
+<div class="guide" id="g-4-1">
+  <p class="eyebrow">Guideline 4.1</p>
+  <h2>Compatible</h2>
+  <p>Maximise compatibility with current and future user agents, including assistive technologies. In practice: say in code what every control is, what it is called and what state it is in, and announce changes.</p>
+</div>
+
+<!-- ---------- 4.1.1 (obsolete) ---------- -->
+<section class="sc ro-obsolete" id="sc-4-1-1" aria-labelledby="h-411">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">4.1.1</div><div class="sc-meta"><span class="level ro-obs">Obsolete and removed</span><span class="also">was Level A in WCAG 2.0 and 2.1</span></div><h3 id="h-411">Parsing</h3></div>
+  <p class="rule">Nothing to test here in WCAG 2.2. Parsing used to require well-formed markup: complete start and end tags, correct nesting, no duplicate attributes and unique IDs. WCAG 2.2 marks it obsolete and removed.</p>
+  <blockquote class="ro-quote">
+    <p>“This criterion should be considered as always satisfied for any content using HTML or XML.”</p>
+    <p class="ro-cite">Note on 4.1.1 in <a href="https://www.w3.org/TR/WCAG22/#parsing">WCAG 2.2</a></p>
+  </blockquote>
+  <div class="ro-why">
+    <p class="lab">Why it went</p>
+    <ul>
+      <li>The HTML standard now defines exactly how browsers recover from broken markup, so every browser builds the same tree from the same mistakes.</li>
+      <li>Assistive technology used to parse the markup itself. It now reads the accessibility tree the browser builds, so it no longer sees the raw errors.</li>
+      <li>Markup mistakes that still hurt people are caught by other criteria. A duplicate <code>id</code> that makes <code>aria-labelledby</code> point at the wrong text fails <a href="#sc-4-1-2">4.1.2</a>. A <code>&lt;li&gt;</code> left outside its list, or a broken table, fails 1.3.1 Info and Relationships.</li>
+    </ul>
+  </div>
+  <p class="hint">No bench for this one: there is no pass or fail to show. If a contract or law still cites WCAG 2.0 or 2.1, 4.1.1 remains in that version’s text, so check the W3C’s current guidance on how it applies there.</p>
+</section>
+
+<!-- ---------- 4.1.2 ---------- -->
+<section class="sc" id="sc-4-1-2" aria-labelledby="h-412">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">4.1.2</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-412">Name, Role, Value</h3></div>
+  <p class="rule">Every interface component, including ones built with script, needs a name and a role that code can read. States and values the user can change must be readable and settable in code, and changes must be announced to assistive technology.</p>
+  <p class="hint">Native HTML controls such as <code>&lt;button&gt;</code>, <code>&lt;input&gt;</code> and <code>&lt;a href&gt;</code> already meet this when used as intended. Trouble starts with custom widgets. Each bench below looks the same in every build. Only the code changes, and the accessibility tree panel reads the mock’s real attributes.</p>
+
+  <!-- A: switch -->
+  <div class="ro-sub" id="sc-4-1-2-a">
+    <h4 class="ro-subh"><span class="ro-tag" aria-hidden="true">A</span>A custom on/off switch</h4>
+    <div class="bench">
+      <p class="bench-title">Bench · email alerts setting</p>
+      <div class="row" id="sw-seg" role="group" aria-label="Switch build">
+        <button class="btn" type="button" data-v="div" aria-pressed="true">Styled div</button>
+        <button class="btn" type="button" data-v="nostate" aria-pressed="false">Role, no state</button>
+        <button class="btn" type="button" data-v="good" aria-pressed="false">Button, role and state</button>
+      </div>
+      <p class="lab">What sighted visitors see</p>
+      <div class="mock ro-stage" id="sw-stage" aria-hidden="true" inert></div>
+      <div class="row"><button class="btn" type="button" id="sw-click">Click it</button><button class="btn" type="button" id="sw-key">Tab to it, press Space</button></div>
+      <p class="lab">Accessibility tree, read from the mock’s attributes</p>
+      <dl class="ro-tree" id="sw-tree"></dl>
+      <p class="lab">Screen reader says</p>
+      <ol class="sr" id="sw-sr"></ol>
+      <details class="ro-live"><summary>Live markup of the mock</summary><pre><code id="sw-code"></code></pre></details>
+      <div class="row" role="status"><span class="chip" id="sw-chip"></span><span class="hint" id="sw-out"></span></div>
+    </div>
+    <div class="code2">
+      <div class="f"><h5>Fails · F59</h5><pre><code>&lt;div class="switch" onclick="flip(this)"&gt;
+  Email alerts
+&lt;/div&gt;
+&lt;!-- no role, no state, not focusable --&gt;</code></pre></div>
+      <div class="p"><h5>Passes · ARIA4, ARIA5</h5><pre><code>&lt;button type="button" role="switch"
+  aria-checked="false" onclick="flip(this)"&gt;
+  Email alerts
+&lt;/button&gt;
+&lt;script&gt;
+function flip(b){
+  var on = b.getAttribute('aria-checked') === 'true';
+  b.setAttribute('aria-checked', String(!on));
+}
+&lt;/script&gt;</code></pre></div>
+    </div>
+  </div>
+
+  <!-- B: div button -->
+  <div class="ro-sub" id="sc-4-1-2-b">
+    <h4 class="ro-subh"><span class="ro-tag" aria-hidden="true">B</span>A div pretending to be a button</h4>
+    <div class="bench">
+      <p class="bench-title">Bench · save your draft</p>
+      <div class="row" id="db-seg" role="group" aria-label="Button build">
+        <button class="btn" type="button" data-v="div" aria-pressed="true">Clickable div</button>
+        <button class="btn" type="button" data-v="aria" aria-pressed="false">role="button", no keys</button>
+        <button class="btn" type="button" data-v="good" aria-pressed="false">Real button</button>
+      </div>
+      <p class="lab">What sighted visitors see</p>
+      <div class="mock ro-stage" id="db-stage" aria-hidden="true" inert></div>
+      <div class="row"><button class="btn" type="button" id="db-click">Click it</button><button class="btn" type="button" id="db-key">Tab to it, press Space</button></div>
+      <p class="lab">Accessibility tree, read from the mock’s attributes</p>
+      <dl class="ro-tree" id="db-tree"></dl>
+      <p class="lab">Screen reader says</p>
+      <ol class="sr" id="db-sr"></ol>
+      <details class="ro-live"><summary>Live markup of the mock</summary><pre><code id="db-code"></code></pre></details>
+      <div class="row" role="status"><span class="chip" id="db-chip"></span><span class="hint" id="db-out"></span></div>
+    </div>
+    <div class="code2">
+      <div class="f"><h5>Fails · F59</h5><pre><code>&lt;div class="btn" onclick="save()"&gt;
+  Save draft
+&lt;/div&gt;</code></pre></div>
+      <div class="p"><h5>Passes · H91</h5><pre><code>&lt;button type="button" class="btn"
+  onclick="save()"&gt;
+  Save draft
+&lt;/button&gt;
+&lt;!-- role, name, focus, Enter
+     and Space all come free --&gt;</code></pre></div>
+    </div>
+  </div>
+
+  <!-- C: icon button -->
+  <div class="ro-sub" id="sc-4-1-2-c">
+    <h4 class="ro-subh"><span class="ro-tag" aria-hidden="true">C</span>An icon-only button</h4>
+    <div class="bench">
+      <p class="bench-title">Bench · the bin icon</p>
+      <div class="row" id="ib-seg" role="group" aria-label="Icon button build">
+        <button class="btn" type="button" data-v="none" aria-pressed="true">Icon only</button>
+        <button class="btn" type="button" data-v="label" aria-pressed="false">aria-label</button>
+        <button class="btn" type="button" data-v="vh" aria-pressed="false">Hidden text</button>
+      </div>
+      <p class="lab">What sighted visitors see</p>
+      <div class="mock ro-stage" id="ib-stage" aria-hidden="true" inert></div>
+      <div class="row"><button class="btn" type="button" id="ib-click">Click it</button><button class="btn" type="button" id="ib-key">Tab to it, press Space</button></div>
+      <p class="lab">Accessibility tree, read from the mock’s attributes</p>
+      <dl class="ro-tree" id="ib-tree"></dl>
+      <p class="lab">Screen reader says</p>
+      <ol class="sr" id="ib-sr"></ol>
+      <details class="ro-live"><summary>Live markup of the mock</summary><pre><code id="ib-code"></code></pre></details>
+      <div class="row" role="status"><span class="chip" id="ib-chip"></span><span class="hint" id="ib-out"></span></div>
+    </div>
+    <div class="code2">
+      <div class="f"><h5>Fails · F68</h5><pre><code>&lt;button type="button"&gt;
+  &lt;svg viewBox="0 0 24 24"&gt;…&lt;/svg&gt;
+&lt;/button&gt;
+&lt;!-- announced as just "button" --&gt;</code></pre></div>
+      <div class="p"><h5>Passes · ARIA14</h5><pre><code>&lt;button type="button"
+  aria-label="Delete draft"&gt;
+  &lt;svg viewBox="0 0 24 24"
+    aria-hidden="true" focusable="false"&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre></div>
+    </div>
+  </div>
+
+  <!-- D: disclosure -->
+  <div class="ro-sub" id="sc-4-1-2-d">
+    <h4 class="ro-subh"><span class="ro-tag" aria-hidden="true">D</span>An expand and collapse section</h4>
+    <div class="bench">
+      <p class="bench-title">Bench · delivery details</p>
+      <div class="row" id="dc-seg" role="group" aria-label="Disclosure build">
+        <button class="btn" type="button" data-v="div" aria-pressed="true">Clickable heading div</button>
+        <button class="btn" type="button" data-v="stale" aria-pressed="false">State never updated</button>
+        <button class="btn" type="button" data-v="good" aria-pressed="false">aria-expanded kept in sync</button>
+      </div>
+      <p class="lab">What sighted visitors see</p>
+      <div class="mock ro-stage" id="dc-stage" aria-hidden="true" inert></div>
+      <div class="row"><button class="btn" type="button" id="dc-click">Click it</button><button class="btn" type="button" id="dc-key">Tab to it, press Space</button></div>
+      <p class="lab">Accessibility tree, read from the mock’s attributes</p>
+      <dl class="ro-tree" id="dc-tree"></dl>
+      <p class="lab">Screen reader says</p>
+      <ol class="sr" id="dc-sr"></ol>
+      <details class="ro-live"><summary>Live markup of the mock</summary><pre><code id="dc-code"></code></pre></details>
+      <div class="row" role="status"><span class="chip" id="dc-chip"></span><span class="hint" id="dc-out"></span></div>
+    </div>
+    <div class="code2">
+      <div class="f"><h5>Fails · F59</h5><pre><code>&lt;div class="disc-head"
+  onclick="panel.hidden = !panel.hidden"&gt;
+  Delivery details
+&lt;/div&gt;
+&lt;div id="dd" hidden&gt;…&lt;/div&gt;</code></pre></div>
+      <div class="p"><h5>Passes · ARIA5</h5><pre><code>&lt;h3&gt;&lt;button type="button"
+  aria-expanded="false" aria-controls="dd"&gt;
+  Delivery details
+&lt;/button&gt;&lt;/h3&gt;
+&lt;div id="dd" hidden&gt;…&lt;/div&gt;
+&lt;script&gt;
+btn.onclick = () =&gt; {
+  const open = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', String(!open));
+  dd.hidden = open;
+};
+&lt;/script&gt;</code></pre></div>
+    </div>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Screen reader, voice control and switch users. Voice users say “click Delete draft”, which only works if the button is called that in code.</dd></div>
+    <div><dt>Fix</dt><dd>Use native elements first. For custom widgets, add the right <code>role</code>, an accessible name and every <code>aria-*</code> state, and update the state each time it changes.</dd></div>
+  </dl>
+</section>
+
+<!-- ---------- 4.1.3 ---------- -->
+<section class="sc" id="sc-4-1-3" aria-labelledby="h-413">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">4.1.3</div><div class="sc-meta"><span class="level">Level AA</span><span class="also">added in WCAG 2.1</span></div><h3 id="h-413">Status Messages</h3></div>
+  <p class="rule">When a message reports success, results, progress or an error without moving focus, it must be marked up with a role or property, such as <code>role="status"</code>, <code>role="alert"</code> or <code>aria-live</code>, so assistive technology can announce it without the user going to find it.</p>
+  <p class="hint">If the update moves focus to the message, it is not a status message under this criterion. The transcripts below are worked out from the mock’s real markup: a change is “spoken” only if it lands inside a live region that already existed before the change.</p>
+
+  <!-- A: cart -->
+  <div class="ro-sub" id="sc-4-1-3-a">
+    <h4 class="ro-subh"><span class="ro-tag" aria-hidden="true">A</span>Add to cart confirmation</h4>
+    <div class="bench">
+      <p class="bench-title">Bench · shop with a screen reader</p>
+      <div class="row" id="ct-seg" role="group" aria-label="Cart build">
+        <button class="btn" type="button" data-v="visual" aria-pressed="true">Visual toast only</button>
+        <button class="btn" type="button" data-v="live" aria-pressed="false">role="status" toast</button>
+      </div>
+      <p class="lab">What sighted visitors see</p>
+      <div class="mock ro-stage" id="ct-stage" aria-hidden="true" inert></div>
+      <div class="row"><button class="btn" type="button" id="ct-go">Add to cart</button><button class="btn" type="button" id="ct-reset">Empty the cart</button></div>
+      <p class="lab">Screen reader transcript</p>
+      <ol class="sr ro-log" id="ct-log"></ol>
+      <details class="ro-live"><summary>Live markup of the mock</summary><pre><code id="ct-code"></code></pre></details>
+      <div class="row" role="status"><span class="chip" id="ct-chip"></span><span class="hint" id="ct-out"></span></div>
+    </div>
+    <div class="code2">
+      <div class="f"><h5>Fails · F103</h5><pre><code>&lt;div class="toast"&gt;&lt;/div&gt;
+&lt;script&gt;
+toast.textContent =
+  'Stoneware mug added. Cart: 2 items';
+&lt;/script&gt;</code></pre></div>
+      <div class="p"><h5>Passes · ARIA22</h5><pre><code>&lt;!-- in the page from load, empty --&gt;
+&lt;div class="toast" role="status"&gt;&lt;/div&gt;
+&lt;script&gt;
+toast.textContent =
+  'Stoneware mug added. Cart: 2 items';
+&lt;/script&gt;</code></pre></div>
+    </div>
+  </div>
+
+  <!-- B: results count -->
+  <div class="ro-sub" id="sc-4-1-3-b">
+    <h4 class="ro-subh"><span class="ro-tag" aria-hidden="true">B</span>Search results count after filtering</h4>
+    <div class="bench">
+      <p class="bench-title">Bench · filter the results</p>
+      <div class="row" id="rs-seg" role="group" aria-label="Results count build">
+        <button class="btn" type="button" data-v="visual" aria-pressed="true">Plain text count</button>
+        <button class="btn" type="button" data-v="late" aria-pressed="false">Region injected with the text</button>
+        <button class="btn" type="button" data-v="live" aria-pressed="false">Region present from load</button>
+      </div>
+      <p class="lab">What sighted visitors see</p>
+      <div class="mock ro-stage" id="rs-stage" aria-hidden="true" inert></div>
+      <div class="row" role="group" aria-label="Filters">
+        <button class="btn" type="button" data-f="cheap">Under $40</button>
+        <button class="btn" type="button" data-f="stock">In stock</button>
+        <button class="btn" type="button" data-f="all">Clear filters</button>
+      </div>
+      <p class="lab">Screen reader transcript</p>
+      <ol class="sr ro-log" id="rs-log"></ol>
+      <details class="ro-live"><summary>Live markup of the mock</summary><pre><code id="rs-code"></code></pre></details>
+      <div class="row" role="status"><span class="chip" id="rs-chip"></span><span class="hint" id="rs-out"></span></div>
+    </div>
+    <div class="code2">
+      <div class="f"><h5>Fails</h5><pre><code>&lt;p class="count"&gt;12 results&lt;/p&gt;
+
+&lt;!-- or: creating the region at the
+     same moment as its text, which
+     many screen readers miss --&gt;
+list.before(Object.assign(
+  document.createElement('p'),
+  {role:'status', textContent:'4 results'}));</code></pre></div>
+      <div class="p"><h5>Passes · ARIA22</h5><pre><code>&lt;p class="count" role="status"&gt;
+  12 results
+&lt;/p&gt;
+&lt;script&gt;
+// same element, new text
+count.textContent = '4 results';
+&lt;/script&gt;</code></pre></div>
+    </div>
+  </div>
+
+  <!-- C: form error -->
+  <div class="ro-sub" id="sc-4-1-3-c">
+    <h4 class="ro-subh"><span class="ro-tag" aria-hidden="true">C</span>An error after pressing Subscribe</h4>
+    <div class="bench">
+      <p class="bench-title">Bench · submit an empty form</p>
+      <div class="row" id="er-seg" role="group" aria-label="Error message build">
+        <button class="btn" type="button" data-v="visual" aria-pressed="true">Red text only</button>
+        <button class="btn" type="button" data-v="alert" aria-pressed="false">role="alert"</button>
+        <button class="btn" type="button" data-v="focus" aria-pressed="false">Move focus to it</button>
+      </div>
+      <p class="lab">What sighted visitors see</p>
+      <div class="mock ro-stage" id="er-stage" aria-hidden="true" inert></div>
+      <div class="row"><button class="btn" type="button" id="er-go">Press Subscribe with the field empty</button><button class="btn" type="button" id="er-reset">Reset form</button></div>
+      <p class="lab">Screen reader transcript</p>
+      <ol class="sr ro-log" id="er-log"></ol>
+      <details class="ro-live"><summary>Live markup of the mock</summary><pre><code id="er-code"></code></pre></details>
+      <div class="row" role="status"><span class="chip" id="er-chip"></span><span class="hint" id="er-out"></span></div>
+    </div>
+    <div class="code2">
+      <div class="f"><h5>Fails · F103</h5><pre><code>&lt;p class="error"&gt;&lt;/p&gt;
+&lt;script&gt;
+error.textContent =
+  'Enter your email address to subscribe.';
+&lt;/script&gt;</code></pre></div>
+      <div class="p"><h5>Passes · ARIA19</h5><pre><code>&lt;p class="error" role="alert"&gt;&lt;/p&gt;
+&lt;script&gt;
+error.textContent =
+  'Enter your email address to subscribe.';
+&lt;/script&gt;</code></pre></div>
+    </div>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Screen reader users, who otherwise never learn that the item was added, the list shrank or the form was rejected. Also screen magnifier users looking elsewhere on the page.</dd></div>
+    <div><dt>Fix</dt><dd>Put an empty <code>role="status"</code> (polite) or <code>role="alert"</code> (urgent) container in the page on load and change its text. Keep messages short, and save <code>alert</code> for things that need action now.</dd></div>
+  </dl>
+</section>
+
+<footer>
+  <p>Wording here is plain-language paraphrase. For the normative text and exceptions, read each criterion in the <a href="https://www.w3.org/TR/WCAG22/#robust">WCAG 2.2 specification</a>. <a href="index.html">Back to all principles</a>.</p>
+</footer>
+</main>
+<script src="js/robust.js"></script>
+</body>
+</html>

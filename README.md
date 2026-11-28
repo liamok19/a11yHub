@@ -5,10 +5,15 @@ Hands-on, visual explainers for WCAG 2.2 success criteria. Each criterion gets a
 ## Pages
 
 - `index.html`: hub for the four principles
-- `perceivable.html`: Principle 1, all 29 criteria, with 16 interactive benches covering every level A and AA criterion
+- `perceivable.html`: Principle 1, all 29 criteria
+- `operable.html`: Principle 2, all 34 criteria
+- `understandable.html`: Principle 3, all 21 criteria
+- `robust.html`: Principle 4, 4.1.2 and 4.1.3, plus a note on obsolete 4.1.1
 - `sampler.html`: the original four-criterion lab (contrast, keyboard, focus visible, target size)
 
-Shared styles are in `css/lab.css` and the Perceivable benches are in `js/perceivable.js`.
+Shared styles are in `css/lab.css`. Each principle has its own script in `js/` and, where needed, its own stylesheet in `css/`.
+
+**Live site:** <https://liamok19.github.io/a11yHub/>
 
 ## Run locally
 
@@ -23,6 +28,7 @@ Then open <http://localhost:8000>. You can also open `index.html` directly in a 
 ## Roadmap
 
 - [x] Perceivable
-- [ ] Operable
-- [ ] Understandable
-- [ ] Robust
+- [x] Operable
+- [x] Understandable
+- [x] Robust
+- [ ] Add pass vs fail code snippets to Perceivable, to match the other principles

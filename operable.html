@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCAG Operable Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lab.css">
+<link rel="stylesheet" href="css/operable.css">
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <p class="eyebrow"><a href="index.html">a11yHub</a> · WCAG 2.2 · Principle 2</p>
+  <h1>Operable</h1>
+  <p class="lede">If someone cannot work a control, it might as well not be there. Keyboard, voice, switch, one finger or a shaky hand: the interface has to respond to all of them. This principle has 34 criteria in five guidelines. Every level A and AA criterion below has a bench to try, with the code that fails and the code that passes.</p>
+  <nav aria-label="Guidelines on this page">
+    <ul class="jump">
+      <li><a href="#g-2-1"><b>2.1</b>Keyboard accessible</a></li>
+      <li><a href="#g-2-2"><b>2.2</b>Enough time</a></li>
+      <li><a href="#g-2-3"><b>2.3</b>Seizures and physical reactions</a></li>
+      <li><a href="#g-2-4"><b>2.4</b>Navigable</a></li>
+      <li><a href="#g-2-5"><b>2.5</b>Input modalities</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ================= 2.1 ================= -->
+<div class="guide" id="g-2-1">
+  <p class="eyebrow">Guideline 2.1</p>
+  <h2>Keyboard Accessible</h2>
+  <p>Everything must work from a keyboard. Switch devices, voice control and many screen readers send keystrokes, so keyboard support is the base layer for all of them.</p>
+</div>
+
+<!-- 2.1.1 -->
+<section class="sc" id="sc-2-1-1" aria-labelledby="h-211">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.1.1</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-211">Keyboard</h3></div>
+  <p class="rule">Every function must work through a keyboard interface, without needing specific timing for each keystroke. The only exception is something that depends on the path of the movement, such as freehand drawing.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · reach every control with Tab only</p>
+    <div class="row" id="kb-seg" role="group" aria-label="Build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Div with click handler</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Real button</button>
+    </div>
+    <div class="mock" id="kb-mock" aria-hidden="true">
+      <div class="op-m" data-k="0">Email</div>
+      <div class="op-m" data-k="1">Card number</div>
+      <div class="op-m op-b op-tag" data-k="2" data-tag="&lt;div onclick&gt;">Apply coupon</div>
+      <div class="op-m op-b op-goal" data-k="3">Pay now</div>
+    </div>
+    <div class="row">
+      <button class="op-key" type="button" id="kb-tab">Tab</button>
+      <button class="op-key" type="button" id="kb-enter">Enter</button>
+      <button class="btn" type="button" id="kb-reset">Start over</button>
+    </div>
+    <p class="status" id="kb-out" role="status">Press Tab to move the pretend focus ring. Your goal: apply the coupon, then pay.</p>
+    <p class="hint">The on-screen keys drive a pretend focus ring, so this works on a phone and never takes over your real keyboard.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F54</h4><pre><code>&lt;div class="btn"
+     onclick="applyCoupon()"&gt;
+  Apply coupon
+&lt;/div&gt;</code></pre></div>
+    <div class="p"><h4>Passes · G202</h4><pre><code>&lt;button type="button"
+        onclick="applyCoupon()"&gt;
+  Apply coupon
+&lt;/button&gt;</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People who cannot use a mouse: blind people, people with tremor or paralysis, switch and voice users, and keyboard power users.</dd></div>
+    <div><dt>Fix</dt><dd>Use native <code>&lt;button&gt;</code>, <code>&lt;a href&gt;</code> and form controls. If you must build a custom widget, add <code>tabindex="0"</code>, a role and key handlers for Enter and Space.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.1.2 -->
+<section class="sc" id="sc-2-1-2" aria-labelledby="h-212">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.1.2</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-212">No Keyboard Trap</h3></div>
+  <p class="rule">If the keyboard can move focus into something, it must be able to move focus out again. If leaving needs more than Tab, arrow keys or Esc, the page must tell people how.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · get past the chat widget</p>
+    <div class="row" id="kt-seg" role="group" aria-label="Chat widget build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Widget swallows Tab</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Widget lets go</button>
+    </div>
+    <div class="mock" id="kt-mock" aria-hidden="true">
+      <div class="op-m" data-k="0">Search</div>
+      <div class="op-chat">
+        <span class="op-chat-t">Chat widget (embedded)</span>
+        <div class="op-m" data-k="1">Message</div>
+        <div class="op-m op-b" data-k="2">Send</div>
+      </div>
+      <div class="op-m op-b op-goal" data-k="3">Checkout</div>
+    </div>
+    <div class="row">
+      <button class="op-key" type="button" id="kt-tab">Tab</button>
+      <button class="op-key" type="button" id="kt-stab">Shift+Tab</button>
+      <button class="op-key" type="button" id="kt-esc">Esc</button>
+      <button class="btn" type="button" id="kt-reset">Start over</button>
+    </div>
+    <div class="row"><span class="chip" id="kt-chip" role="status"></span></div>
+    <p class="status" id="kt-out" role="status">Press Tab to move through the page. Your goal is Checkout.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails</h4><pre><code>// Last field: loop back to first
+send.addEventListener('keydown', e =&gt; {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    message.focus();
+  }
+});</code></pre></div>
+    <div class="p"><h4>Passes · G21</h4><pre><code>// Let Tab leave; Esc closes too
+widget.addEventListener('keydown', e =&gt; {
+  if (e.key === 'Escape') {
+    closeChat();
+    launcher.focus();
+  }
+});</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Anyone who navigates by keyboard. A trap means reloading the page, or giving up.</dd></div>
+    <div><dt>Fix</dt><dd>Test embedded players, editors and chat widgets with Tab and Shift+Tab. A modal dialog may hold focus while open, as long as Esc or a Close button lets you out.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.1.4 -->
+<section class="sc" id="sc-2-1-4" aria-labelledby="h-214">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.1.4</div><div class="sc-meta"><span class="level">Level A</span><span class="also">new in WCAG 2.1</span></div><h3 id="h-214">Character Key Shortcuts</h3></div>
+  <p class="rule">A shortcut that uses a single letter, number, punctuation or symbol key must be possible to turn off, or to remap so it includes a key like Ctrl or Alt, or it must only work while the relevant component has focus.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · dictate a reply in a webmail app</p>
+    <div class="row" id="ck-seg" role="group" aria-label="Shortcut build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Single keys, always on</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Shortcuts can be turned off</button>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <p class="op-small"><b>Shortcuts:</b> <code>a</code> archive · <code>d</code> delete · <code>s</code> star · <code>r</code> reply</p>
+      <div class="op-mail" id="ck-mail"></div>
+      <div class="op-typed" id="ck-typed"></div>
+    </div>
+    <label class="check" for="ck-off" id="ck-off-wrap" hidden><input type="checkbox" id="ck-off" checked>Turn off single-key shortcuts (app setting)</label>
+    <div class="row">
+      <button class="btn" type="button" id="ck-say">Say “sounds good see you at ten”</button>
+      <button class="btn" type="button" id="ck-reset">Reset inbox</button>
+    </div>
+    <p class="status" id="ck-out" role="status">Speech recognition types each spoken word as keystrokes while focus is on the message list. Press the dictate button.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F99</h4><pre><code>document.addEventListener('keydown', e =&gt; {
+  if (e.key === 'd') deleteMessage();
+  if (e.key === 'a') archiveMessage();
+});</code></pre></div>
+    <div class="p"><h4>Passes · G217</h4><pre><code>document.addEventListener('keydown', e =&gt; {
+  if (!prefs.singleKeyShortcuts) return;
+  if (e.key === 'd') deleteMessage();
+});
+// or require a modifier: e.altKey &amp;&amp; e.key==='d'</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Speech input users, whose words arrive as letters, and people with tremor who hit keys by accident.</dd></div>
+    <div><dt>Fix</dt><dd>Offer a setting to turn shortcuts off or remap them, use a modifier key, or only listen while the widget has focus, as a listbox does with type-ahead.</dd></div>
+  </dl>
+</section>
+
+<ul class="aaa" aria-label="Level AAA in guideline 2.1">
+  <li><b>2.1.3</b><span>Keyboard (No Exception): everything works by keyboard with no timing needed between keystrokes, and no path-based exception.<i>AAA</i><span class="op-fp"><em>Fails:</em> a signature pad you can only draw with a pointer. <em>Passes:</em> the same pad also accepts a typed name.</span></span></li>
+</ul>
+
+<!-- ================= 2.2 ================= -->
+<div class="guide" id="g-2-2">
+  <p class="eyebrow">Guideline 2.2</p>
+  <h2>Enough Time</h2>
+  <p>People read, type and move at very different speeds. Time limits and moving content must bend to the user, not the other way round.</p>
+</div>
+
+<!-- 2.2.1 -->
+<section class="sc" id="sc-2-2-1" aria-labelledby="h-221">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.2.1</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-221">Timing Adjustable</h3></div>
+  <p class="rule">For every time limit the content sets, users must be able to turn it off, adjust it to at least ten times the default, or be warned before it runs out and given at least 20 seconds to extend it with a simple action, at least ten times. Real-time events such as auctions, essential limits and limits over 20 hours are exempt.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · finish the form before the session ends</p>
+    <div class="row" id="ta-seg" role="group" aria-label="Session build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Silent timeout</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Warn and extend</button>
+    </div>
+    <div class="mock op-ta" id="ta-mock">
+      <div class="row op-between"><b>Visa application · step 3 of 5</b><span class="op-clock" id="ta-clock" aria-hidden="true">0:30</span></div>
+      <div class="op-lines" aria-hidden="true"><span></span><span></span><span class="op-short"></span></div>
+      <div class="op-warn" id="ta-warn" hidden>
+        <span id="ta-warn-t">Your session ends in 20 seconds.</span>
+        <button class="btn" type="button" id="ta-extend">Stay signed in</button>
+      </div>
+      <p class="op-lost" id="ta-lost" hidden>Session expired. Your answers have been cleared.</p>
+    </div>
+    <div class="row">
+      <button class="btn" type="button" id="ta-start">Start typing</button>
+      <button class="btn" type="button" id="ta-skip">Skip ahead 10 s</button>
+    </div>
+    <div class="row"><span class="chip" id="ta-chip" role="status"></span></div>
+    <p class="status" id="ta-out" role="status">You type slowly and need about a minute. The session allows 30 seconds. Press Start typing.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails</h4><pre><code>setTimeout(() =&gt; {
+  form.reset();
+  location = '/expired';
+}, 30 * 1000);</code></pre></div>
+    <div class="p"><h4>Passes · SCR16</h4><pre><code>setTimeout(() =&gt; {
+  warnDialog.showModal();  // "Stay signed in"
+}, (limit - 20) * 1000);     // 20 s or more to respond
+extendBtn.onclick = () =&gt; renewSession();</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People who read or type slowly, including many with motor, cognitive or vision disabilities, and screen reader users.</dd></div>
+    <div><dt>Fix</dt><dd>Avoid limits. If you need one, warn at least 20 seconds ahead with a one-press extend, or let users turn it off or lengthen it tenfold.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.2.2 -->
+<section class="sc" id="sc-2-2-2" aria-labelledby="h-222">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.2.2</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-222">Pause, Stop, Hide</h3></div>
+  <p class="rule">Anything that moves, blinks or scrolls by itself for more than 5 seconds next to other content needs a way to pause, stop or hide it. Content that updates by itself needs a way to pause, stop, hide it or set how often it updates. Essential motion is exempt.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · read the page while a carousel runs</p>
+    <div class="row" id="ps-seg" role="group" aria-label="Carousel build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Auto-rotates, no controls</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Has a pause button</button>
+    </div>
+    <div class="mock">
+      <div class="op-car" aria-hidden="true">
+        <span class="op-car-n" id="ps-n">Slide 1 of 3</span>
+        <b id="ps-slide">Winter sale: 30% off coats</b>
+        <span class="op-dots" id="ps-dots"><i class="on"></i><i></i><i></i></span>
+      </div>
+      <button class="btn" type="button" id="ps-pause" hidden>Pause slides</button>
+      <p class="op-small" aria-hidden="true">Delivery is free on orders over $50. Returns are accepted for 30 days with a receipt.</p>
+    </div>
+    <div class="row"><button class="btn" type="button" id="ps-load">Load the page</button></div>
+    <div class="row"><span class="chip" id="ps-chip" role="status"></span></div>
+    <p class="status" id="ps-out" role="status">Press Load the page. The demo changes slide once every 3 seconds, with no animation.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F16</h4><pre><code>setInterval(nextSlide, 3000);
+// nothing on the page can stop it</code></pre></div>
+    <div class="p"><h4>Passes · G4</h4><pre><code>&lt;button type="button" aria-pressed="false"
+        id="pause"&gt;Pause slides&lt;/button&gt;
+pause.onclick = () =&gt; {
+  paused = !paused;  // resumes where it stopped
+  pause.setAttribute('aria-pressed', paused);
+};</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People with attention or reading difficulties, screen magnifier users chasing a moving target, and screen reader users when content changes under them.</dd></div>
+    <div><dt>Fix</dt><dd>Do not auto-advance. If you do, show a pause control before the carousel, pause on hover and focus, and stop after 5 seconds when the user prefers reduced motion.</dd></div>
+  </dl>
+</section>
+
+<ul class="aaa" aria-label="Level AAA in guideline 2.2">
+  <li><b>2.2.3</b><span>No Timing: timing is not part of the task, except for non-interactive synchronised media and real-time events.<i>AAA</i><span class="op-fp"><em>Fails:</em> a quiz that ends each question after 15 seconds. <em>Passes:</em> the quiz waits until you answer.</span></span></li>
+  <li><b>2.2.4</b><span>Interruptions: people can postpone or suppress interruptions, except emergencies.<i>AAA</i><span class="op-fp"><em>Fails:</em> chat pop-ups that grab focus mid-sentence. <em>Passes:</em> a setting to hold non-urgent alerts until later.</span></span></li>
+  <li><b>2.2.5</b><span>Re-authenticating: if a session expires, people can sign in again and carry on without losing data.<i>AAA</i><span class="op-fp"><em>Fails:</em> a long form is wiped after sign-in. <em>Passes:</em> answers are saved and restored after sign-in (G105).</span></span></li>
+  <li><b>2.2.6</b><span>Timeouts: warn people how long they can be inactive before data is lost, unless data is kept for more than 20 hours.<i>AAA</i><span class="op-fp"><em>Fails:</em> a basket that silently empties after an hour. <em>Passes:</em> “Items stay in your basket for 1 hour of inactivity” at the start.</span></span></li>
+</ul>
+
+<!-- ================= 2.3 ================= -->
+<div class="guide" id="g-2-3">
+  <p class="eyebrow">Guideline 2.3</p>
+  <h2>Seizures and Physical Reactions</h2>
+  <p>Some content can cause seizures, migraines or nausea. These criteria set hard limits. Nothing on this page flashes: every demo below is a still diagram.</p>
+</div>
+
+<!-- 2.3.1 -->
+<section class="sc" id="sc-2-3-1" aria-labelledby="h-231">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.3.1</div><div class="sc-meta"><span class="level">Level A</span><span class="also">with 2.3.2 Three Flashes (AAA)</span></div><h3 id="h-231">Three Flashes or Below Threshold</h3></div>
+  <p class="rule">Nothing may flash more than three times in any one-second period, unless the flashing stays below the general flash and red flash thresholds. Roughly, the threshold is crossed when the flashing area covers about a quarter of a 10 degree field of vision, around 341 by 256 pixels on a 1024 by 768 screen.</p>
+  <p class="op-alsorule" id="sc-2-3-2"><b>2.3.2 Three Flashes (AAA)</b> drops the size exception: no more than three flashes in any one second, however small.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · a still diagram of one second of video</p>
+    <div class="row" id="fl-seg" role="group" aria-label="Flash pattern">
+      <button class="btn" type="button" data-v="big5" aria-pressed="true">5 flashes, large area</button>
+      <button class="btn" type="button" data-v="small5" aria-pressed="false">5 flashes, tiny area</button>
+      <button class="btn" type="button" data-v="three" aria-pressed="false">3 flashes</button>
+    </div>
+    <p class="hint">Safety: this bench never animates or flashes. Each tick on the strip is one tenth of a second; a dark tick is a flash.</p>
+    <div class="mock" aria-hidden="true">
+      <div class="op-strip" id="fl-strip"></div>
+      <div class="op-strip-scale"><span>0 s</span><span>1 s</span></div>
+      <div class="op-screen"><div class="op-flash-area" id="fl-area"></div><span class="op-thr">threshold area</span></div>
+    </div>
+    <div class="verdicts" role="status" id="fl-status">
+      <span id="fl-count">Flashes in this second: 5</span><span></span>
+      <span>2.3.1 Below threshold (A)</span><span class="chip" id="fl-c1"></span>
+      <span>2.3.2 Three Flashes (AAA)</span><span class="chip" id="fl-c2"></span>
+    </div>
+    <p class="status" id="fl-out"></p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails</h4><pre><code>/* Full-width alert, 5 cycles a second */
+.alert { animation: blink .2s steps(1) infinite; }
+@keyframes blink { 50% { background: #fff; } }</code></pre></div>
+    <div class="p"><h4>Passes · G19</h4><pre><code>/* No flashing: a static highlight */
+.alert { background: #FFF4CC;
+         border-left: 6px solid #A8201A; }
+/* video: check with a flash analysis tool (G15) */</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People with photosensitive epilepsy and others prone to seizures. This is about physical safety, not comfort.</dd></div>
+    <div><dt>Fix</dt><dd>Do not flash. For video, run a photosensitivity analysis tool before publishing, and cut or slow sequences that fail. Keep any unavoidable flashing small (G176).</dd></div>
+  </dl>
+</section>
+
+<ul class="aaa" aria-label="Level AAA in guideline 2.3">
+  <li><b>2.3.3</b><span>Animation from Interactions: motion triggered by interaction, such as parallax on scroll, can be turned off unless essential.<i>AAA</i><span class="op-fp"><em>Fails:</em> layers that slide and zoom as you scroll, with no way to stop them. <em>Passes:</em> the effect is removed under <code>@media (prefers-reduced-motion: reduce)</code> or by a site setting.</span></span></li>
+</ul>
+
+<!-- ================= 2.4 ================= -->
+<div class="guide" id="g-2-4">
+  <p class="eyebrow">Guideline 2.4</p>
+  <h2>Navigable</h2>
+  <p>Help people find their way: where they are, where they can go, and where their focus is right now.</p>
+</div>
+
+<!-- 2.4.1 -->
+<section class="sc" id="sc-2-4-1" aria-labelledby="h-241">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.4.1</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-241">Bypass Blocks</h3></div>
+  <p class="rule">There must be a way to skip blocks of content that repeat on many pages, such as the site header and main menu.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · get to the article by keyboard</p>
+    <div class="row" id="by-seg" role="group" aria-label="Page build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">No skip link</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Skip link first</button>
+    </div>
+    <div class="mock op-by" id="by-mock" aria-hidden="true"></div>
+    <div class="row">
+      <button class="op-key" type="button" id="by-tab">Tab</button>
+      <button class="op-key" type="button" id="by-enter">Enter</button>
+      <button class="btn" type="button" id="by-reset">Start over</button>
+    </div>
+    <p class="status" id="by-out" role="status">Press Tab until focus reaches the article’s first link, Read the report.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails</h4><pre><code>&lt;body&gt;
+  &lt;nav&gt;…40 links…&lt;/nav&gt;
+  &lt;div class="content"&gt;…&lt;/div&gt;</code></pre></div>
+    <div class="p"><h4>Passes · G1, ARIA11</h4><pre><code>&lt;body&gt;
+  &lt;a href="#main" class="skip"&gt;Skip to main content&lt;/a&gt;
+  &lt;nav&gt;…&lt;/nav&gt;
+  &lt;main id="main" tabindex="-1"&gt;…&lt;/main&gt;</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Keyboard and switch users, for whom every extra link is another press, and screen reader users.</dd></div>
+    <div><dt>Fix</dt><dd>Add a skip link that becomes visible on focus, and mark up landmarks: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>. Headings help too.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.4.2 -->
+<section class="sc" id="sc-2-4-2" aria-labelledby="h-242">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.4.2</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-242">Page Titled</h3></div>
+  <p class="rule">Every web page needs a title that describes its topic or purpose.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · which tab has your order?</p>
+    <div class="row" id="pt-seg" role="group" aria-label="Title build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Generic titles</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Descriptive titles</button>
+    </div>
+    <div class="op-tabs" id="pt-tabs" aria-hidden="true"></div>
+    <p class="lab">A screen reader, switching windows, announces:</p>
+    <ol class="sr" id="pt-sr" role="status"></ol>
+    <div class="row"><span class="chip" id="pt-chip"></span></div>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F25</h4><pre><code>&lt;title&gt;Untitled document&lt;/title&gt;
+&lt;title&gt;Home&lt;/title&gt;  &lt;!-- on every page --&gt;</code></pre></div>
+    <div class="p"><h4>Passes · H25</h4><pre><code>&lt;title&gt;Order confirmed · Kiwi Books&lt;/title&gt;
+&lt;!-- unique part first, site name last --&gt;</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Screen reader users, who hear the title first, people with memory difficulties juggling tabs, and everyone using history and bookmarks.</dd></div>
+    <div><dt>Fix</dt><dd>Write a unique <code>&lt;title&gt;</code> per page, specific part first. In single-page apps, update <code>document.title</code> on every view change.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.4.3 -->
+<section class="sc" id="sc-2-4-3" aria-labelledby="h-243">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.4.3</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-243">Focus Order</h3></div>
+  <p class="rule">When moving through a page with Tab changes meaning or how it works, focus must move in an order that keeps both intact.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · tab through the delivery form</p>
+    <div class="row" id="fo-seg" role="group" aria-label="Form build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Positive tabindex</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Source order</button>
+    </div>
+    <div class="mock op-fo" id="fo-mock" aria-hidden="true">
+      <div class="op-m" data-i="0">First name<small></small></div>
+      <div class="op-m" data-i="1">Last name<small></small></div>
+      <div class="op-m op-wide" data-i="2">Street address<small></small></div>
+      <div class="op-m" data-i="3">City<small></small></div>
+      <div class="op-m" data-i="4">Postcode<small></small></div>
+      <div class="op-m op-b op-wide" data-i="5">Continue to payment<small></small></div>
+    </div>
+    <div class="row">
+      <button class="op-key" type="button" id="fo-tab">Tab</button>
+      <button class="btn" type="button" id="fo-reset">Start over</button>
+    </div>
+    <div class="row"><span class="chip" id="fo-chip" role="status"></span></div>
+    <p class="status" id="fo-out" role="status">Press Tab. The small numbers show the order focus has taken so far.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F44</h4><pre><code>&lt;input id="first" tabindex="1"&gt;
+&lt;input id="city"  tabindex="2"&gt;
+&lt;input id="last"  tabindex="3"&gt;
+&lt;button tabindex="4"&gt;Continue&lt;/button&gt;</code></pre></div>
+    <div class="p"><h4>Passes · C27</h4><pre><code>&lt;!-- DOM order = visual order, no tabindex --&gt;
+&lt;input id="first"&gt; &lt;input id="last"&gt;
+&lt;input id="street"&gt;
+&lt;input id="city"&gt; &lt;input id="postcode"&gt;
+&lt;button&gt;Continue&lt;/button&gt;</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Keyboard users, screen reader users and screen magnifier users, who see only part of the page and expect focus to move predictably.</dd></div>
+    <div><dt>Fix</dt><dd>Write the DOM in reading order and avoid <code>tabindex</code> above 0. Move focus into dialogs when they open and back to the trigger when they close.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.4.4 + 2.4.9 -->
+<section class="sc" id="sc-2-4-4" aria-labelledby="h-244">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.4.4</div><div class="sc-meta"><span class="level">Level A</span><span class="also">with 2.4.9 Link Purpose (Link Only) (AAA)</span></div><h3 id="h-244">Link Purpose (In Context)</h3></div>
+  <p class="rule">The purpose of each link must be clear from its text alone, or from its text together with its programmatically determined context, such as the same sentence, paragraph, list item or table cell. Links that are ambiguous to everyone are exempt.</p>
+  <p class="op-alsorule" id="sc-2-4-9"><b>2.4.9 Link Purpose (Link Only) (AAA)</b> asks for more: the link text alone must say where it goes, or a mechanism must let users switch to such text.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · pull up the links list</p>
+    <div class="row" id="lp-seg" role="group" aria-label="Link build">
+      <button class="btn" type="button" data-v="bare" aria-pressed="true">Link in its own paragraph</button>
+      <button class="btn" type="button" data-v="ctx" aria-pressed="false">Link inside the sentence</button>
+      <button class="btn" type="button" data-v="full" aria-pressed="false">Descriptive link text</button>
+    </div>
+    <p class="lab">What sighted readers see</p>
+    <div class="mock op-news" id="lp-mock" aria-hidden="true"></div>
+    <p class="lab">A screen reader’s list of links on the page</p>
+    <ol class="sr" id="lp-sr"></ol>
+    <div class="verdicts" role="status">
+      <span>2.4.4 In context (A)</span><span class="chip" id="lp-c1"></span>
+      <span>2.4.9 Link only (AAA)</span><span class="chip" id="lp-c2"></span>
+    </div>
+    <p class="status" id="lp-out"></p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F63</h4><pre><code>&lt;p&gt;Bus fares rise in March.&lt;/p&gt;
+&lt;p&gt;&lt;a href="/fares"&gt;Read more&lt;/a&gt;&lt;/p&gt;
+&lt;!-- context lives in another paragraph --&gt;</code></pre></div>
+    <div class="p"><h4>Passes · H30</h4><pre><code>&lt;p&gt;Bus fares rise in March.
+  &lt;a href="/fares"&gt;Read more&lt;/a&gt;&lt;/p&gt;   &lt;!-- 2.4.4 --&gt;
+&lt;a href="/fares"&gt;Bus fares rise in March&lt;/a&gt;
+                                     &lt;!-- 2.4.9 too --&gt;</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Screen reader users who browse a list of links, voice users who say a link’s name, and people with cognitive disabilities.</dd></div>
+    <div><dt>Fix</dt><dd>Make the link text name the destination. If the design needs “Read more”, put it in the same sentence or list item as its topic, or extend the accessible name with visually hidden text.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.4.5 -->
+<section class="sc" id="sc-2-4-5" aria-labelledby="h-245">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.4.5</div><div class="sc-meta"><span class="level">Level AA</span></div><h3 id="h-245">Multiple Ways</h3></div>
+  <p class="rule">There must be more than one way to find a page within a set of pages, for example a menu plus search or a site map. Pages that are a step in a process, such as checkout, are exempt.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · find the lost property page</p>
+    <div class="row" id="mw-seg" role="group" aria-label="Site build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Menu only</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Menu, search and site map</button>
+    </div>
+    <div class="mock" id="mw-mock" aria-hidden="true"></div>
+    <div class="row" id="mw-tries" role="group" aria-label="How do you want to look?"></div>
+    <div class="row"><span class="chip" id="mw-chip" role="status"></span></div>
+    <p class="status" id="mw-out" role="status">Lost property is three levels deep in the menu. Pick a way to look for it.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails</h4><pre><code>&lt;nav&gt;
+  &lt;!-- the only route to each page --&gt;
+  &lt;ul&gt;…Help › Travel › On board…&lt;/ul&gt;
+&lt;/nav&gt;</code></pre></div>
+    <div class="p"><h4>Passes · G161, G63</h4><pre><code>&lt;nav&gt;…&lt;/nav&gt;
+&lt;form role="search"&gt;
+  &lt;label for="q"&gt;Search&lt;/label&gt;&lt;input id="q" type="search"&gt;
+&lt;/form&gt;
+&lt;a href="/sitemap"&gt;Site map&lt;/a&gt;</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People who find menus hard to scan, people with memory or cognitive difficulties, and screen reader users who prefer to search.</dd></div>
+    <div><dt>Fix</dt><dd>Pair navigation with at least one of: search, a site map, a table of contents, or links between related pages.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.4.6 -->
+<section class="sc" id="sc-2-4-6" aria-labelledby="h-246">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.4.6</div><div class="sc-meta"><span class="level">Level AA</span></div><h3 id="h-246">Headings and Labels</h3></div>
+  <p class="rule">Headings and labels must describe the topic or purpose of what they introduce. This criterion does not require headings or labels to exist; it requires the ones you have to be clear.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · skim by headings and fields</p>
+    <div class="row" id="hl-seg" role="group" aria-label="Wording">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Vague wording</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Descriptive wording</button>
+    </div>
+    <p class="lab">A screen reader’s list of headings and form fields</p>
+    <ol class="sr" id="hl-sr" role="status"></ol>
+    <div class="row"><span class="chip" id="hl-chip"></span></div>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails</h4><pre><code>&lt;h2&gt;Section 2&lt;/h2&gt;
+&lt;label for="f1"&gt;Field 1&lt;/label&gt;
+&lt;input id="f1"&gt;</code></pre></div>
+    <div class="p"><h4>Passes · G130, G131</h4><pre><code>&lt;h2&gt;Delivery address&lt;/h2&gt;
+&lt;label for="pc"&gt;Postcode&lt;/label&gt;
+&lt;input id="pc" autocomplete="postal-code"&gt;</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Everyone who skims, and especially screen reader users jumping between headings, and people with cognitive or reading disabilities.</dd></div>
+    <div><dt>Fix</dt><dd>Read your headings and labels out of context. If “Details” or “Field 1” tells you nothing, rename it after what it holds.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.4.7 + 2.4.13 -->
+<section class="sc" id="sc-2-4-7" aria-labelledby="h-247">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.4.7</div><div class="sc-meta"><span class="level">Level AA</span><span class="also">with 2.4.13 Focus Appearance (AAA)</span></div><h3 id="h-247">Focus Visible</h3></div>
+  <p class="rule">Any interface you can operate by keyboard must have a mode where the keyboard focus indicator is visible. Focus is the keyboard user’s cursor.</p>
+  <p class="op-alsorule" id="sc-2-4-13"><b>2.4.13 Focus Appearance (AAA)</b> sets a size and contrast: the indicator must be at least as large as a 2 CSS pixel thick perimeter of the unfocused component, with at least 3:1 contrast between the same pixels in the focused and unfocused states.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · find the focus</p>
+    <div class="row" id="fv-seg" role="group" aria-label="Focus style">
+      <button class="btn" type="button" data-v="none" aria-pressed="true">outline: none</button>
+      <button class="btn" type="button" data-v="faint" aria-pressed="false">Faint 1px dotted</button>
+      <button class="btn" type="button" data-v="strong" aria-pressed="false">Strong 3px</button>
+    </div>
+    <p class="lab" id="fv-lab">Tap the menu item you think has focus</p>
+    <div class="op-nav op-fs-none" id="fv-nav" role="group" aria-labelledby="fv-lab">
+      <button type="button">Home</button><button type="button">Products</button><button type="button">Pricing</button>
+      <button type="button">Docs</button><button type="button">Support</button><button type="button">Sign in</button>
+    </div>
+    <div class="row">
+      <button class="op-key" type="button" id="fv-tab">Tab</button>
+      <button class="op-key" type="button" id="fv-stab">Shift+Tab</button>
+      <button class="btn" type="button" id="fv-lose">Lose my place</button>
+    </div>
+    <div class="verdicts">
+      <span>2.4.7 Focus Visible (AA)</span><span class="chip" id="fv-c1"></span>
+      <span>2.4.13 Focus Appearance (AAA)</span><span class="chip" id="fv-c2"></span>
+    </div>
+    <p class="status" id="fv-out" role="status">Focus is on one of these six items, and the site has removed the outline. Press Lose my place, then guess.</p>
+    <p class="op-tally" id="fv-tally">Correct guesses · none 0/0 · faint 0/0 · strong 0/0</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F78</h4><pre><code>:focus { outline: none; }
+/* nothing put in its place */</code></pre></div>
+    <div class="p"><h4>Passes · C15, C40</h4><pre><code>:focus-visible {
+  outline: 3px solid #2B3FE0;  /* 3:1+ vs page */
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #fff;  /* two-colour ring */
+}</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Sighted keyboard users, including people with tremor, RSI or a broken trackpad, and people with low vision or attention difficulties.</dd></div>
+    <div><dt>Fix</dt><dd>Never remove the outline without a replacement. Use <code>:focus-visible</code> with a thick, high-contrast ring, and test it on every background you use.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.4.11 + 2.4.12 -->
+<section class="sc" id="sc-2-4-11" aria-labelledby="h-2411">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.4.11</div><div class="sc-meta"><span class="level">Level AA</span><span class="also">new in WCAG 2.2 · with 2.4.12 (AAA)</span></div><h3 id="h-2411">Focus Not Obscured (Minimum)</h3></div>
+  <p class="rule">When a component receives keyboard focus, it must not be entirely hidden by content the author created, such as a sticky footer, cookie banner or chat bubble.</p>
+  <p class="op-alsorule" id="sc-2-4-12"><b>2.4.12 Focus Not Obscured (Enhanced) (AAA)</b> goes further: no part of the focused component may be hidden.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · tab down the page under a cookie banner</p>
+    <div class="row" id="fn-seg" role="group" aria-label="Page build">
+      <button class="btn" type="button" data-v="full" aria-pressed="true">Tall banner covers focus</button>
+      <button class="btn" type="button" data-v="part" aria-pressed="false">Short banner, partly covers</button>
+      <button class="btn" type="button" data-v="pad" aria-pressed="false">scroll-padding added</button>
+    </div>
+    <div class="op-vp" id="fn-vp" aria-hidden="true">
+      <div class="op-vp-list" id="fn-list"></div>
+      <div class="op-banner" id="fn-banner">We use cookies. <span>Accept</span></div>
+    </div>
+    <div class="row">
+      <button class="op-key" type="button" id="fn-tab">Tab</button>
+      <button class="btn" type="button" id="fn-reset">Start over</button>
+    </div>
+    <div class="verdicts" role="status">
+      <span>2.4.11 Not entirely hidden (AA)</span><span class="chip" id="fn-c1"></span>
+      <span>2.4.12 Not hidden at all (AAA)</span><span class="chip" id="fn-c2"></span>
+    </div>
+    <p class="status" id="fn-out" role="status">Press Tab to move focus down the list. The browser scrolls just enough to bring each item into the window.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F110</h4><pre><code>.cookie-banner {
+  position: fixed; bottom: 0;
+  height: 120px;
+}  /* focused links scroll in behind it */</code></pre></div>
+    <div class="p"><h4>Passes · C43</h4><pre><code>.cookie-banner { position: fixed; bottom: 0;
+                 height: 120px; }
+html { scroll-padding-bottom: 136px; }
+/* focus now stops above the banner */</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Sighted keyboard users and people using screen magnifiers, who lose track of where they are when focus disappears.</dd></div>
+    <div><dt>Fix</dt><dd>Use <code>scroll-padding</code> equal to the sticky element’s height, keep sticky bars small, and let users dismiss banners. Content the user opened themselves, like an expanded menu, can be closed to reveal focus.</dd></div>
+  </dl>
+</section>
+
+<ul class="aaa" aria-label="Level AAA in guideline 2.4">
+  <li><b>2.4.8</b><span>Location: people can tell where they are within a set of pages.<i>AAA</i><span class="op-fp"><em>Fails:</em> a deep help article with no clue which section it belongs to. <em>Passes:</em> a breadcrumb trail, Home › Help › Travel › Lost property.</span></span></li>
+  <li><b>2.4.10</b><span>Section Headings: content is organised with headings.<i>AAA</i><span class="op-fp"><em>Fails:</em> a long policy as one wall of text. <em>Passes:</em> each topic starts with its own heading.</span></span></li>
+</ul>
+
+<!-- ================= 2.5 ================= -->
+<div class="guide" id="g-2-5">
+  <p class="eyebrow">Guideline 2.5</p>
+  <h2>Input Modalities</h2>
+  <p>Beyond the keyboard: touch, pointer, voice and motion. Each one needs a simple path that does not demand precision, two fingers or a steady hand.</p>
+</div>
+
+<!-- 2.5.1 -->
+<section class="sc" id="sc-2-5-1" aria-labelledby="h-251">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.5.1</div><div class="sc-meta"><span class="level">Level A</span><span class="also">new in WCAG 2.1</span></div><h3 id="h-251">Pointer Gestures</h3></div>
+  <p class="rule">Anything done with a multipoint gesture, like a pinch, or a path-based gesture, like a swipe along a set route, must also work with a single pointer and no path, such as a tap or click. Essential gestures, like a signature, are exempt.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · zoom the map with a head pointer</p>
+    <div class="row" id="pg-seg" role="group" aria-label="Map build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Pinch to zoom only</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Pinch, or + and − buttons</button>
+    </div>
+    <div class="mock">
+      <div class="op-map" id="pg-map" aria-hidden="true"><div class="op-map-in" id="pg-in"><i></i><i></i><i></i><b>You</b></div></div>
+      <div class="row" id="pg-btns" hidden>
+        <button class="btn" type="button" id="pg-plus" aria-label="Zoom in">+</button>
+        <button class="btn" type="button" id="pg-minus" aria-label="Zoom out">−</button>
+        <span class="op-small" id="pg-z" aria-hidden="true">Zoom 1×</span>
+      </div>
+    </div>
+    <div class="row"><button class="btn" type="button" id="pg-try">Try to pinch with one pointer</button></div>
+    <div class="row"><span class="chip" id="pg-chip" role="status"></span></div>
+    <p class="status" id="pg-out" role="status">You control the pointer with a head tracker. It has one point of contact. Find the nearest station.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F105 (path) / pinch-only</h4><pre><code>map.addEventListener('touchmove', e =&gt; {
+  if (e.touches.length === 2) zoomByPinch(e);
+});  // the only way to zoom</code></pre></div>
+    <div class="p"><h4>Passes · G215</h4><pre><code>&lt;button type="button" aria-label="Zoom in"&gt;+&lt;/button&gt;
+&lt;button type="button" aria-label="Zoom out"&gt;−&lt;/button&gt;
+&lt;!-- pinch can stay as a shortcut --&gt;</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People using a head pointer, mouth stick, eye gaze or one finger, and anyone with limited hand movement.</dd></div>
+    <div><dt>Fix</dt><dd>Keep the gesture if you like, but add buttons: zoom in and out, next and previous, or a slider that also responds to a single tap.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.5.2 -->
+<section class="sc" id="sc-2-5-2" aria-labelledby="h-252">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.5.2</div><div class="sc-meta"><span class="level">Level A</span><span class="also">new in WCAG 2.1</span></div><h3 id="h-252">Pointer Cancellation</h3></div>
+  <p class="rule">For single-pointer actions, at least one must hold: nothing fires on the down-event; the action completes on the up-event and can be aborted or undone; the up-event reverses the down-event; or down-event activation is essential, as with a piano key.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · touch Delete by mistake</p>
+    <div class="row" id="pc-seg" role="group" aria-label="Button build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Fires on pointerdown</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Fires on click (up)</button>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="op-file" id="pc-file"><span>Thesis-final-v3.docx</span><span class="op-del" id="pc-del">Delete</span></div>
+    </div>
+    <div class="row" role="group" aria-label="Finger actions">
+      <button class="btn" type="button" id="pc-down">1. Finger down on Delete</button>
+      <button class="btn" type="button" id="pc-slide">2. Slide finger off</button>
+      <button class="btn" type="button" id="pc-up">3. Lift finger</button>
+      <button class="btn" type="button" id="pc-reset">Start over</button>
+    </div>
+    <div class="row"><span class="chip" id="pc-chip" role="status"></span></div>
+    <p class="status" id="pc-out" role="status">Your hand shakes and lands on Delete. You notice straight away. Follow the steps.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F101</h4><pre><code>del.addEventListener('pointerdown', () =&gt; {
+  deleteFile();
+});</code></pre></div>
+    <div class="p"><h4>Passes · G212</h4><pre><code>&lt;button type="button" id="del"&gt;Delete&lt;/button&gt;
+del.addEventListener('click', deleteFile);
+// click fires on release, and only if
+// the pointer is still on the button</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People with tremor, low vision or cognitive disabilities who touch the wrong thing, and everyone who grabs a phone awkwardly.</dd></div>
+    <div><dt>Fix</dt><dd>Use the <code>click</code> event on native controls. For drag and drop, let a drop outside a valid target cancel (G210). Offer undo for destructive actions.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.5.3 -->
+<section class="sc" id="sc-2-5-3" aria-labelledby="h-253">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.5.3</div><div class="sc-meta"><span class="level">Level A</span><span class="also">new in WCAG 2.1</span></div><h3 id="h-253">Label in Name</h3></div>
+  <p class="rule">When a control has a visible text label, its accessible name must contain that text. Best practice is for the name to start with it.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · use voice control</p>
+    <div class="row" id="ln-seg" role="group" aria-label="Button build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Name differs from label</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Name contains label</button>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="row"><span class="op-fakein">trail shoes</span><span class="op-m op-b" id="ln-btn">Search</span></div>
+      <p class="op-small">Accessible name: <code id="ln-name"></code></p>
+    </div>
+    <div class="row"><button class="btn" type="button" id="ln-say">Say “Click Search”</button></div>
+    <div class="row"><span class="chip" id="ln-chip" role="status"></span></div>
+    <p class="status" id="ln-out" role="status">Voice control users speak what they see. Press the button to say it.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F96</h4><pre><code>&lt;button aria-label="Find products"&gt;
+  Search
+&lt;/button&gt;</code></pre></div>
+    <div class="p"><h4>Passes · G208</h4><pre><code>&lt;button aria-label="Search products"&gt;
+  Search
+&lt;/button&gt;
+&lt;!-- or simply no aria-label at all --&gt;</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Speech input users, who say the label they can see, and screen reader users who can see the screen and hear a different name.</dd></div>
+    <div><dt>Fix</dt><dd>Prefer the visible text as the name. If you add <code>aria-label</code>, start it with the visible label, word for word.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.5.4 -->
+<section class="sc" id="sc-2-5-4" aria-labelledby="h-254">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.5.4</div><div class="sc-meta"><span class="level">Level A</span><span class="also">new in WCAG 2.1</span></div><h3 id="h-254">Motion Actuation</h3></div>
+  <p class="rule">Anything triggered by moving the device, such as shaking or tilting, or by gesturing at a camera, must also work through ordinary controls, and responding to motion must be possible to turn off. Exempt: motion through an accessibility-supported interface, or where motion is essential, as in a pedometer.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · a phone mounted on a wheelchair</p>
+    <div class="row" id="ma-seg" role="group" aria-label="App build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Shake to undo only</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Undo button, shake can be off</button>
+    </div>
+    <div class="mock">
+      <div class="op-note" id="ma-note" aria-hidden="true"></div>
+      <div class="row" id="ma-ctrl" hidden>
+        <button class="btn" type="button" id="ma-undo">Undo</button>
+        <label class="check" for="ma-shake"><input type="checkbox" id="ma-shake">Shake to undo</label>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" type="button" id="ma-type">Type a word</button>
+      <button class="btn" type="button" id="ma-bump">Roll over a kerb</button>
+    </div>
+    <div class="row"><span class="chip" id="ma-chip" role="status"></span></div>
+    <p class="status" id="ma-out" role="status">Type a few words, then roll over a kerb. The phone jolts on its mount.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F106</h4><pre><code>addEventListener('devicemotion', e =&gt; {
+  if (isShake(e)) undo();
+});  // no button, no off switch</code></pre></div>
+    <div class="p"><h4>Passes · G213</h4><pre><code>&lt;button type="button" onclick="undo()"&gt;Undo&lt;/button&gt;
+addEventListener('devicemotion', e =&gt; {
+  if (settings.shakeToUndo &amp;&amp; isShake(e)) undo();
+});</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People who cannot move a device, people whose device is mounted, and people with tremor who trigger motion by accident.</dd></div>
+    <div><dt>Fix</dt><dd>Give every motion feature a button, and a setting that stops the app reacting to motion.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.5.7 -->
+<section class="sc" id="sc-2-5-7" aria-labelledby="h-257">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.5.7</div><div class="sc-meta"><span class="level">Level AA</span><span class="also">new in WCAG 2.2</span></div><h3 id="h-257">Dragging Movements</h3></div>
+  <p class="rule">Anything done by dragging must also be possible with a single pointer without dragging, such as tapping buttons, unless dragging is essential or the behaviour comes from the browser and the author has not changed it.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · put “Pay rent” at the top of the list</p>
+    <div class="row" id="dm-seg" role="group" aria-label="List build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Drag handles only</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Drag, or Move up buttons</button>
+    </div>
+    <ol class="op-sort" id="dm-list" aria-label="To-do list"></ol>
+    <div class="row"><span class="chip" id="dm-chip" role="status"></span></div>
+    <p class="status" id="dm-out" role="status">You use a trackball and cannot hold the button down while moving. Tap the controls to reorder.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F108</h4><pre><code>&lt;li draggable="true"&gt;
+  &lt;span class="handle" aria-hidden="true"&gt;☰&lt;/span&gt;
+  Pay rent
+&lt;/li&gt;   &lt;!-- reorder by drag only --&gt;</code></pre></div>
+    <div class="p"><h4>Passes · G219</h4><pre><code>&lt;li draggable="true"&gt;Pay rent
+  &lt;button type="button"&gt;Move up
+    &lt;span class="vh"&gt;: Pay rent&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button"&gt;Move down…&lt;/button&gt;
+&lt;/li&gt;</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People with tremor or weak grip, and users of trackballs, head pointers or eye gaze, for whom holding and moving at once is hard or impossible.</dd></div>
+    <div><dt>Fix</dt><dd>Next to every drag interaction, add tap-based controls: move up and down buttons, a “move to” menu, or tap the slider track to set a value.</dd></div>
+  </dl>
+</section>
+
+<!-- 2.5.8 + 2.5.5 -->
+<section class="sc" id="sc-2-5-8" aria-labelledby="h-258">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">2.5.8</div><div class="sc-meta"><span class="level">Level AA</span><span class="also">new in WCAG 2.2 · with 2.5.5 (AAA)</span></div><h3 id="h-258">Target Size (Minimum)</h3></div>
+  <p class="rule">Pointer targets must be at least <strong>24 by 24 CSS pixels</strong>, unless they are spaced so that a 24px circle centred on each one does not touch another target or another target’s circle. Also exempt: an equivalent control that meets the size, links inside a sentence, unmodified browser controls, and essential presentation.</p>
+  <p class="op-alsorule" id="sc-2-5-5"><b>2.5.5 Target Size (Enhanced) (AAA)</b> asks for <strong>44 by 44 CSS pixels</strong>, with similar exceptions but no spacing exception.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · tap the filled square</p>
+    <div class="row" id="ts-seg" role="group" aria-label="Preset">
+      <button class="btn" type="button" data-v="tiny" aria-pressed="true">Packed 14px icons</button>
+      <button class="btn" type="button" data-v="spaced" aria-pressed="false">16px with spacing</button>
+      <button class="btn" type="button" data-v="aa" aria-pressed="false">24px</button>
+      <button class="btn" type="button" data-v="aaa" aria-pressed="false">44px</button>
+    </div>
+    <div class="op-board" id="ts-board" aria-hidden="true"><div class="op-grid" id="ts-grid"></div></div>
+    <div class="op-score">
+      <div><b id="ts-hit">0</b><span>Hits</span></div>
+      <div><b id="ts-miss">0</b><span>Misses</span></div>
+      <div><b id="ts-acc">–</b><span>Accuracy</span></div>
+    </div>
+    <div class="verdicts" role="status">
+      <span>2.5.8 Minimum (AA)</span><span class="chip" id="ts-c1"></span>
+      <span>2.5.5 Enhanced (AAA)</span><span class="chip" id="ts-c2"></span>
+    </div>
+    <div class="row">
+      <div class="field"><label for="ts-size">Target size: <span id="ts-size-v">14</span>px</label><input type="range" id="ts-size" min="10" max="48" step="2" value="14"></div>
+      <div class="field"><label for="ts-gap">Gap between targets: <span id="ts-gap-v">2</span>px</label><input type="range" id="ts-gap" min="0" max="16" step="1" value="2"></div>
+    </div>
+    <label class="check" for="ts-circ"><input type="checkbox" id="ts-circ">Show the 24px circles the spacing test uses</label>
+    <p class="hint">Use a thumb if you are on a phone. In this grid, undersized targets pass when size plus gap is at least 24px, so the circles never overlap.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails</h4><pre><code>.icon-btn { width: 16px; height: 16px;
+            padding: 0; margin: 0 2px; }</code></pre></div>
+    <div class="p"><h4>Passes · C42</h4><pre><code>.icon-btn { min-width: 24px; min-height: 24px; }
+/* 44px meets 2.5.5 as well */
+.icon-btn svg { width: 16px; height: 16px; }</code></pre></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People with tremor or limited dexterity, people with large fingers, and anyone using a phone one-handed on a bus.</dd></div>
+    <div><dt>Fix</dt><dd>Pad small controls to 24px or more, ideally 44px. The icon can stay small while the clickable area grows.</dd></div>
+  </dl>
+</section>
+
+<ul class="aaa" aria-label="Level AAA in guideline 2.5">
+  <li><b>2.5.6</b><span>Concurrent Input Mechanisms: people can switch between input methods, such as touch, keyboard and mouse, unless a restriction is essential, needed for security, or respects user settings.<i>AAA</i><span class="op-fp"><em>Fails:</em> a tablet site that ignores a paired keyboard because touch was detected. <em>Passes:</em> touch, mouse and keyboard all work, at any time.</span></span></li>
+</ul>
+
+<footer>
+  <p>Wording here is plain-language paraphrase. For the normative text and exceptions, read each criterion in the <a href="https://www.w3.org/TR/WCAG22/#operable">WCAG 2.2 specification</a>. <a href="index.html">Back to all principles</a>.</p>
+</footer>
+</main>
+<script src="js/operable.js"></script>
+</body>
+</html>

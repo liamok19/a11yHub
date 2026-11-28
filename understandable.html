@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCAG Understandable Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lab.css">
+<link rel="stylesheet" href="css/understandable.css">
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <p class="eyebrow"><a href="index.html">a11yHub</a> · WCAG 2.2 · Principle 3</p>
+  <h1>Understandable</h1>
+  <p class="lede">People need to be able to read the content, predict what the interface will do, and recover from mistakes. This principle has 21 criteria in three guidelines. Every level A and AA criterion below has a bench to try, plus the code that fails and the code that passes.</p>
+  <nav aria-label="Guidelines on this page">
+    <ul class="jump">
+      <li><a href="#g-3-1"><b>3.1</b>Readable</a></li>
+      <li><a href="#g-3-2"><b>3.2</b>Predictable</a></li>
+      <li><a href="#g-3-3"><b>3.3</b>Input assistance</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ================= 3.1 ================= -->
+<div class="guide" id="g-3-1">
+  <p class="eyebrow">Guideline 3.1</p>
+  <h2>Readable</h2>
+  <p>Make text readable and understandable. Software has to know which language it is reading, and people need help with jargon, abbreviations and hard text.</p>
+</div>
+
+<section class="sc" id="sc-3-1-1" aria-labelledby="h-311">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.1.1</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-311">Language of Page</h3></div>
+  <p class="rule">The default human language of each page must be set in the code, so screen readers, braille software, translation tools and browsers can choose the right voice, pronunciation rules and dictionary.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · a French page, read aloud</p>
+    <div class="row" id="un-lp-seg" role="group" aria-label="Page markup">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">&lt;html&gt; with no lang</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">&lt;html lang="fr"&gt;</button>
+    </div>
+    <div class="un-browser" aria-hidden="true">
+      <div class="un-url">boulangerie.example/accueil</div>
+      <div class="un-viewport">
+        <p class="un-src" id="un-lp-src">&lt;html&gt;</p>
+        <p class="un-fr" lang="fr"><b>Bonjour, bienvenue à la boulangerie.</b> Nos croissants sont faits chaque matin.</p>
+      </div>
+    </div>
+    <p class="lab">The screen reader picks a voice and announces:</p>
+    <ol class="sr" id="un-lp-sr"></ol>
+    <div class="row"><span class="chip" id="un-lp-chip"></span><button class="btn" type="button" id="un-lp-say" hidden>Hear it with your device voice</button></div>
+    <p class="status" id="un-lp-out" role="status"></p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;&lt;title&gt;Accueil&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;&lt;p&gt;Bonjour, bienvenue…&lt;/p&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;&lt;title&gt;Accueil&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;&lt;p&gt;Bonjour, bienvenue…&lt;/p&gt;</code></pre></div>
+    </div>
+    <p class="hint">Sufficient technique: H57, using the language attribute on the HTML element.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Screen reader and braille users, people who listen with text-to-speech, and anyone relying on browser translation or hyphenation.</dd></div>
+    <div><dt>Fix</dt><dd>Put a valid BCP 47 code on the root element, such as <code>lang="en"</code> or <code>lang="fr-CA"</code>. It should match the language of the text, not the country of the site.</dd></div>
+  </dl>
+</section>
+
+<section class="sc" id="sc-3-1-2" aria-labelledby="h-312">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.1.2</div><div class="sc-meta"><span class="level">Level AA</span></div><h3 id="h-312">Language of Parts</h3></div>
+  <p class="rule">Each passage or phrase in a different language from the page needs its own language set in code. Proper names, technical terms, words of indeterminate language and words that have become part of the surrounding language are exempt.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · one French phrase on an English page</p>
+    <div class="row" id="un-lparts-seg" role="group" aria-label="Phrase markup">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Phrase not marked</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Phrase has lang="fr"</button>
+    </div>
+    <div class="paper" aria-hidden="true">
+      <p>Fresh croissants every morning. Our motto: <q class="un-mark" id="un-lparts-q" lang="fr">Le pain, c’est la vie</q>. Bread is life.</p>
+    </div>
+    <p class="lab">Voice used for each part:</p>
+    <ol class="sr" id="un-lparts-sr"></ol>
+    <div class="row"><span class="chip" id="un-lparts-chip"></span></div>
+    <p class="status" id="un-lparts-out" role="status"></p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>&lt;html lang="en"&gt;
+…
+&lt;p&gt;Our motto:
+  &lt;q&gt;Le pain, c’est la vie&lt;/q&gt;.&lt;/p&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;html lang="en"&gt;
+…
+&lt;p&gt;Our motto:
+  &lt;q lang="fr"&gt;Le pain, c’est la vie&lt;/q&gt;.&lt;/p&gt;</code></pre></div>
+    </div>
+    <p class="hint">Sufficient technique: H58, using language attributes to identify changes in the human language. “Croissant” needs no markup: it has become part of English.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Screen reader users, who otherwise hear foreign phrases mangled by the wrong pronunciation rules, and braille users, whose contracted braille differs by language.</dd></div>
+    <div><dt>Fix</dt><dd>Add <code>lang</code> to the smallest element wrapping the phrase: <code>&lt;span lang="de"&gt;</code>, <code>&lt;blockquote lang="es"&gt;</code>. Label language pickers in their own language too.</dd></div>
+  </dl>
+</section>
+
+<ul class="aaa" aria-label="Level AAA in guideline 3.1">
+  <li><b>3.1.3</b><span>Unusual Words: give a way to find the meaning of idioms, jargon and words used in an unusual or restricted way.<i>AAA</i><span class="un-fp"><span class="un-f">Fails</span> “Let’s not boil the ocean on the SLA.” with no explanation.</span><span class="un-fp"><span class="un-p">Passes</span> The idiom is explained inline, or linked to a glossary entry marked up with <code>&lt;dfn&gt;</code>.</span></span></li>
+  <li><b>3.1.4</b><span>Abbreviations: give a way to find the expanded form or meaning of abbreviations.<i>AAA</i><span class="un-fp"><span class="un-f">Fails</span> “Bring photo ID to the DVLA by the EOD.” with no expansion anywhere.</span><span class="un-fp"><span class="un-p">Passes</span> First use is written out: “Driver and Vehicle Licensing Agency (DVLA)”, or a glossary lists it.</span></span></li>
+  <li><b>3.1.5</b><span>Reading Level: when text needs reading ability beyond lower secondary education (once proper names and titles are removed), offer supplemental content or a simpler version.<i>AAA</i><span class="un-fp"><span class="un-f">Fails</span> A dense legal policy is the only version.</span><span class="un-fp"><span class="un-p">Passes</span> A plain-language summary, illustrations or an audio version sits alongside it.</span></span></li>
+  <li><b>3.1.6</b><span>Pronunciation: give a way to find the pronunciation of words whose meaning is ambiguous without it.<i>AAA</i><span class="un-fp"><span class="un-f">Fails</span> Japanese kanji names with several possible readings and no reading given.</span><span class="un-fp"><span class="un-p">Passes</span> The reading is supplied, for example with <code>&lt;ruby&gt;</code> furigana or a pronunciation in brackets.</span></span></li>
+</ul>
+
+<!-- ================= 3.2 ================= -->
+<div class="guide" id="g-3-2">
+  <p class="eyebrow">Guideline 3.2</p>
+  <h2>Predictable</h2>
+  <p>Pages should appear and behave in predictable ways. Nothing big should happen unless the user asked for it, and repeated parts should stay where people learned to find them.</p>
+</div>
+
+<section class="sc" id="sc-3-2-1" aria-labelledby="h-321">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.2.1</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-321">On Focus</h3></div>
+  <p class="rule">Moving focus onto a component must not, by itself, cause a change of context: no new window, no jump to another page, no focus moved elsewhere, no form submitted.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · tab through a form with on-screen keys</p>
+    <div class="row" id="un-of-seg" role="group" aria-label="Country field build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Opens on focus</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Opens on activate</button>
+    </div>
+    <div class="mock un-rel" aria-hidden="true">
+      <div class="un-form" id="un-of-form">
+        <div class="un-in" data-i="0"><span class="un-lab">Name</span><span class="un-val">Sam Rivera</span></div>
+        <div class="un-in" data-i="1"><span class="un-lab">Country</span><span class="un-val">Choose…</span></div>
+        <div class="un-in" data-i="2"><span class="un-lab">Email</span><span class="un-val">&nbsp;</span></div>
+        <div class="un-in un-sub" data-i="3"><span class="un-val">Continue</span></div>
+      </div>
+      <div class="un-pop" id="un-of-pop" hidden><b>New window: Choose your country</b><span>Afghanistan · Åland Islands · Albania · Algeria…</span></div>
+    </div>
+    <div class="row" role="group" aria-label="Simulated keyboard">
+      <button class="btn un-key" type="button" id="un-of-tab">Tab</button>
+      <button class="btn un-key" type="button" id="un-of-enter">Enter</button>
+      <button class="btn" type="button" id="un-of-reset">Start again</button>
+    </div>
+    <div class="row"><span class="chip" id="un-of-chip"></span></div>
+    <p class="status" id="un-of-out" role="status"></p>
+    <p class="hint">These keys only move a pretend focus inside the mock. Your real keyboard focus is never moved.</p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>&lt;input id="country"
+  onfocus="window.open('/countries')"&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;button type="button" id="country"
+  aria-haspopup="dialog"&gt;Choose country&lt;/button&gt;
+&lt;script&gt;
+country.addEventListener('click', openPicker);
+&lt;/script&gt;</code></pre></div>
+    </div>
+    <p class="hint">Sufficient technique: G107, using “activate” rather than “focus” as the trigger for changes of context.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Keyboard and screen reader users, who must pass through every control to reach the next one, and people with low vision or cognitive disabilities who lose their place when the page jumps.</dd></div>
+    <div><dt>Fix</dt><dd>Let focus show a highlight or tooltip, nothing more. Open windows, submit forms and move focus only on click, Enter or Space.</dd></div>
+  </dl>
+</section>
+
+<section class="sc" id="sc-3-2-2" aria-labelledby="h-322">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.2.2</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-322">On Input</h3></div>
+  <p class="rule">Changing the setting of a control, such as picking an option or ticking a box, must not automatically cause a change of context, unless the user was told about that behaviour before using it.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · pick a region halfway through a message</p>
+    <div class="row" id="un-oi-seg" role="group" aria-label="Region picker build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Navigates on change</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Has a Go button</button>
+    </div>
+    <div class="un-browser">
+      <div class="un-url" id="un-oi-url" aria-hidden="true">shop.example/uk/contact</div>
+      <div class="un-viewport">
+        <div class="un-bar">
+          <label for="un-oi-sel" class="lab">Region (in the mock)</label>
+          <div class="row">
+            <select id="un-oi-sel" class="un-select">
+              <option value="uk">United Kingdom</option>
+              <option value="fr">France</option>
+              <option value="de">Deutschland</option>
+            </select>
+            <button class="btn" type="button" id="un-oi-go" hidden>Go</button>
+          </div>
+        </div>
+        <div id="un-oi-body" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="row"><span class="chip" id="un-oi-chip"></span><button class="btn" type="button" id="un-oi-back">Reset the mock</button></div>
+    <p class="status" id="un-oi-out" role="status"></p>
+    <p class="hint">The navigation is simulated inside the mock. This page never leaves.</p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>&lt;select onchange=
+  "location = '/' + this.value"&gt;
+  &lt;option value="uk"&gt;United Kingdom&lt;/option&gt;
+  &lt;option value="fr"&gt;France&lt;/option&gt;
+&lt;/select&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;form action="/region"&gt;
+  &lt;label for="r"&gt;Region&lt;/label&gt;
+  &lt;select id="r" name="r"&gt;…&lt;/select&gt;
+  &lt;button&gt;Go&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+    </div>
+    <p class="hint">Sufficient technique: G80, providing a submit button to initiate a change of context. Changes that are not a change of context, such as revealing an extra field, are fine on input.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Keyboard users, since some browsers fire <code>change</code> on every arrow key press in a closed select, plus screen reader users and anyone who explores options before choosing.</dd></div>
+    <div><dt>Fix</dt><dd>Add an explicit Go or Submit button, or say beforehand what will happen, for example “Choosing a region reloads the page”.</dd></div>
+  </dl>
+</section>
+
+<section class="sc" id="sc-3-2-3" aria-labelledby="h-323">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.2.3</div><div class="sc-meta"><span class="level">Level AA</span></div><h3 id="h-323">Consistent Navigation</h3></div>
+  <p class="rule">Navigation repeated across a set of pages must appear in the same relative order each time, unless the user changes it. Items may be added or removed, as long as the rest keep their order.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · go from Home to Pricing</p>
+    <div class="row" id="un-cn-seg" role="group" aria-label="Navigation build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Order shuffles</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Same order</button>
+    </div>
+    <div class="un-pages" id="un-cn-pages" aria-hidden="true"></div>
+    <p class="lab">A screen reader user lists the links:</p>
+    <ol class="sr" id="un-cn-sr"></ol>
+    <div class="row"><span class="chip" id="un-cn-chip"></span></div>
+    <p class="status" id="un-cn-out" role="status"></p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>&lt;!-- home.html --&gt;
+&lt;nav&gt;Home · Products · Pricing · Support&lt;/nav&gt;
+&lt;!-- pricing.html: current page moved first --&gt;
+&lt;nav&gt;Pricing · Support · Home · Products&lt;/nav&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;!-- every page, same order --&gt;
+&lt;nav&gt;&lt;a href="/"&gt;Home&lt;/a&gt; …
+  &lt;a href="/pricing" aria-current="page"&gt;Pricing&lt;/a&gt;
+  …&lt;/nav&gt;</code></pre></div>
+    </div>
+    <p class="hint">Sufficient technique: G61, presenting repeated components in the same relative order each time they appear.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People with cognitive or memory disabilities, screen magnifier users who see one part at a time, and screen reader users who learn where links sit.</dd></div>
+    <div><dt>Fix</dt><dd>Render navigation from one shared template. Mark the current page with <code>aria-current="page"</code> instead of moving it.</dd></div>
+  </dl>
+</section>
+
+<section class="sc" id="sc-3-2-4" aria-labelledby="h-324">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.2.4</div><div class="sc-meta"><span class="level">Level AA</span></div><h3 id="h-324">Consistent Identification</h3></div>
+  <p class="rule">Components that do the same thing across a set of pages must be identified consistently: the same label, accessible name and icon meaning each time.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · the same two toolbar buttons on two pages</p>
+    <div class="row" id="un-ci-seg" role="group" aria-label="Button naming">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Different names</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Same names</button>
+    </div>
+    <div class="un-pages" aria-hidden="true">
+      <div class="un-page"><span class="un-ph">Page 1 · Report</span><div class="un-tools"><span class="un-ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="un-ico"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+      <div class="un-page"><span class="un-ph">Page 2 · Invoice</span><div class="un-tools"><span class="un-ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="un-ico"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+    </div>
+    <p class="lab">Same icons, but a screen reader announces:</p>
+    <ol class="sr" id="un-ci-sr"></ol>
+    <div class="row"><span class="chip" id="un-ci-chip"></span></div>
+    <p class="status" id="un-ci-out" role="status"></p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>&lt;!-- report.html --&gt;
+&lt;button aria-label="Search"&gt;…&lt;/button&gt;
+&lt;!-- invoice.html, same function --&gt;
+&lt;button aria-label="Find"&gt;…&lt;/button&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;!-- report.html and invoice.html --&gt;
+&lt;button aria-label="Search"&gt;…&lt;/button&gt;
+&lt;button aria-label="Download PDF"&gt;…&lt;/button&gt;</code></pre></div>
+    </div>
+    <p class="hint">Failure technique: F31, using two different labels for the same function on different pages in a set. Consistent does not mean identical: “Next page” and “Go to page 5” can both be right.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Screen reader users who search for a control by name, voice control users who say its name, and people with cognitive disabilities who rely on recognition.</dd></div>
+    <div><dt>Fix</dt><dd>Keep a shared component library with fixed labels and <code>alt</code> text, and never reuse one icon for two different jobs.</dd></div>
+  </dl>
+</section>
+
+<section class="sc" id="sc-3-2-6" aria-labelledby="h-326">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.2.6</div><div class="sc-meta"><span class="level">Level A</span><span class="also">new in 2.2</span></div><h3 id="h-326">Consistent Help</h3></div>
+  <p class="rule">If pages in a set offer help (human contact details, a contact mechanism, a self-help option or an automated contact like a chatbot), it must appear in the same order relative to the other content on each page, unless the user changes it. It does not require help to exist.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · find the help chat on page two</p>
+    <div class="row" id="un-ch-seg" role="group" aria-label="Help placement">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Help moves</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Help stays put</button>
+    </div>
+    <div class="un-pages" id="un-ch-pages" aria-hidden="true"></div>
+    <p class="lab">Reading order on each page:</p>
+    <ol class="sr" id="un-ch-sr"></ol>
+    <div class="row"><span class="chip" id="un-ch-chip"></span></div>
+    <p class="status" id="un-ch-out" role="status"></p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>&lt;!-- account.html --&gt;
+&lt;header&gt;…&lt;a href="/help"&gt;Help&lt;/a&gt;&lt;/header&gt;
+&lt;!-- checkout.html: only in the footer --&gt;
+&lt;header&gt;…&lt;/header&gt;&lt;main&gt;…&lt;/main&gt;
+&lt;footer&gt;…&lt;a href="/help"&gt;Help&lt;/a&gt;&lt;/footer&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;!-- every page --&gt;
+&lt;header&gt;
+  &lt;nav&gt;…&lt;/nav&gt;
+  &lt;a href="/help"&gt;Help&lt;/a&gt;
+&lt;/header&gt;</code></pre></div>
+    </div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People with cognitive disabilities or anxiety who get stuck mid-task and need to find help quickly, without searching each page anew.</dd></div>
+    <div><dt>Fix</dt><dd>Put help links, phone numbers and chat launchers in one shared header or footer slot, in the same position relative to other content on every page.</dd></div>
+  </dl>
+</section>
+
+<ul class="aaa" aria-label="Level AAA in guideline 3.2">
+  <li><b>3.2.5</b><span>Change on Request: changes of context happen only when the user asks, or there is a way to turn automatic changes off.<i>AAA</i><span class="un-fp"><span class="un-f">Fails</span> A page redirects after 10 seconds, or a link opens a new window with no warning.</span><span class="un-fp"><span class="un-p">Passes</span> A “Continue to the new site” link, or an “Auto-update: off” setting.</span></span></li>
+</ul>
+
+<!-- ================= 3.3 ================= -->
+<div class="guide" id="g-3-3">
+  <p class="eyebrow">Guideline 3.3</p>
+  <h2>Input Assistance</h2>
+  <p>Help people avoid and correct mistakes. Say what is expected, say what went wrong and how to fix it, and do not make anyone remember or retype things a computer can handle.</p>
+</div>
+
+<section class="sc" id="sc-3-3-1" aria-labelledby="h-331">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.3.1</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-331">Error Identification</h3></div>
+  <p class="rule">When an input error is detected automatically, the field in error must be identified and the error described to the user in text.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · submit a sign-up form with the email left blank</p>
+    <div class="row" id="un-ei-seg" role="group" aria-label="Error display">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Red border only</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Text error, linked</button>
+    </div>
+    <div class="paper" id="un-ei-paper" aria-hidden="true">
+      <div class="un-pf"><span class="un-pl">Full name</span><span class="un-pi">Sam Rivera</span></div>
+      <div class="un-pf"><span class="un-pl">Email address</span><span class="un-pi un-perr">&nbsp;</span><span class="un-emsg" id="un-ei-msg">⚠ Error: Enter your email address</span></div>
+    </div>
+    <label class="check" for="un-ei-grey"><input type="checkbox" id="un-ei-grey">View in greyscale, like someone who cannot see red</label>
+    <p class="lab">A screen reader, landing on the email field after submit:</p>
+    <ol class="sr" id="un-ei-sr"></ol>
+    <div class="row"><span class="chip" id="un-ei-chip"></span></div>
+    <p class="status" id="un-ei-out" role="status"></p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
+&lt;input id="email" class="error"&gt;
+&lt;style&gt;.error{border-color:red}&lt;/style&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
+&lt;input id="email" aria-invalid="true"
+  aria-describedby="email-err"&gt;
+&lt;p id="email-err"&gt;Error: Enter your
+  email address&lt;/p&gt;</code></pre></div>
+    </div>
+    <p class="hint">Sufficient techniques include G83, text descriptions for required fields that were not completed, and ARIA21, using <code>aria-invalid</code> to indicate an error field.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Screen reader users, people who cannot distinguish red, and people with cognitive disabilities who need the problem spelled out.</dd></div>
+    <div><dt>Fix</dt><dd>Show a text message next to the field, tie it with <code>aria-describedby</code>, set <code>aria-invalid</code>, and move focus to the first error or an error summary.</dd></div>
+  </dl>
+</section>
+
+<section class="sc" id="sc-3-3-2" aria-labelledby="h-332">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.3.2</div><div class="sc-meta"><span class="level">Level A</span></div><h3 id="h-332">Labels or Instructions</h3></div>
+  <p class="rule">When content asks for input, provide labels or instructions so people know what to enter, including any required format.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · enter a phone number</p>
+    <div class="row" id="un-li-seg" role="group" aria-label="Field build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Three bare boxes</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Label and hint</button>
+    </div>
+    <div class="paper" id="un-li-paper" aria-hidden="true"></div>
+    <p class="lab">A screen reader announces:</p>
+    <ol class="sr" id="un-li-sr"></ol>
+    <div class="row"><span class="chip" id="un-li-chip"></span></div>
+    <p class="status" id="un-li-out" role="status"></p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>(&lt;input size="3"&gt;)
+&lt;input size="3"&gt; -
+&lt;input size="4"&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;label for="tel"&gt;Mobile number&lt;/label&gt;
+&lt;p id="tel-hint"&gt;For example 07700 900123&lt;/p&gt;
+&lt;input id="tel" type="tel" autocomplete="tel"
+  aria-describedby="tel-hint"&gt;</code></pre></div>
+    </div>
+    <p class="hint">Sufficient technique: H44, using label elements to associate text labels with form controls. A placeholder is not a reliable label: it disappears as soon as someone types.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>Everyone, and especially people with cognitive, language or memory disabilities, and screen reader users who hear only what is in the code.</dd></div>
+    <div><dt>Fix</dt><dd>Give every field a visible <code>&lt;label&gt;</code>, mark required fields in text, and state formats up front with an example.</dd></div>
+  </dl>
+</section>
+
+<section class="sc" id="sc-3-3-3" aria-labelledby="h-333">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.3.3</div><div class="sc-meta"><span class="level">Level AA</span></div><h3 id="h-333">Error Suggestion</h3></div>
+  <p class="rule">When an input error is detected and a correction is known, suggest it, unless that would jeopardise security or the purpose of the content (for example, a test).</p>
+  <div class="bench">
+    <p class="bench-title">Bench · a date typed the wrong way round</p>
+    <div class="row" id="un-es-seg" role="group" aria-label="Error message">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">“Invalid input”</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Says how to fix it</button>
+    </div>
+    <div class="paper" aria-hidden="true">
+      <div class="un-pf"><span class="un-pl">Delivery date (DD/MM/YYYY)</span><span class="un-pi un-perr" id="un-es-val">2026-12-31</span><span class="un-emsg" id="un-es-msg"></span></div>
+    </div>
+    <div class="row"><button class="btn" type="button" id="un-es-use" hidden>Use 31/12/2026</button></div>
+    <div class="verdicts" role="status">
+      <span>3.3.1 the error is identified in text</span><span class="chip" id="un-es-c1"></span>
+      <span>3.3.3 a known correction is suggested</span><span class="chip" id="un-es-c2"></span>
+    </div>
+    <p class="status" id="un-es-out" role="status"></p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>&lt;p id="date-err"&gt;Invalid input.&lt;/p&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;p id="date-err"&gt;Enter the date as
+  day/month/year, for example
+  31/12/2026.&lt;/p&gt;</code></pre></div>
+    </div>
+    <p class="hint">Sufficient technique: G85, providing a text description when input falls outside the required format or values. For a wrong password, say it is wrong but never suggest the right one.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People with learning or cognitive disabilities, people with low vision who struggle to spot the mistake, and anyone working in a second language.</dd></div>
+    <div><dt>Fix</dt><dd>Write errors that say what is expected and give an example or a corrected value to accept. Better still, accept common formats and convert them.</dd></div>
+  </dl>
+</section>
+
+<section class="sc" id="sc-3-3-4" aria-labelledby="h-334">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.3.4</div><div class="sc-meta"><span class="level">Level AA</span></div><h3 id="h-334">Error Prevention (Legal, Financial, Data)</h3></div>
+  <p class="rule">For pages that make legal commitments or financial transactions, change or delete user data, or submit test answers, at least one must be true: the submission is reversible, input is checked with a chance to correct it, or the user reviews and confirms before it is final.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · send money with one extra zero</p>
+    <div class="row" id="un-ep-seg" role="group" aria-label="Transfer flow">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Sends immediately</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Review, then confirm</button>
+    </div>
+    <div class="mock" id="un-ep-mock"></div>
+    <div class="row"><span class="chip" id="un-ep-chip"></span><button class="btn" type="button" id="un-ep-reset">Start again</button></div>
+    <p class="status" id="un-ep-out" role="status"></p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>&lt;form action="/transfer" method="post"&gt;
+  …
+  &lt;button&gt;Send&lt;/button&gt;  &lt;!-- final --&gt;
+&lt;/form&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;form action="/transfer/review" method="post"&gt;
+  …
+  &lt;button&gt;Review transfer&lt;/button&gt;
+&lt;/form&gt;
+&lt;!-- review page: Change details · Confirm and send --&gt;</code></pre></div>
+    </div>
+    <p class="hint">Sufficient technique: G98, giving the user a chance to review and correct answers before submitting. A cancellation window or an undo also satisfies the reversible option.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People with motor disabilities who hit the wrong key, people with dyslexia who swap digits, and anyone who is tired or rushed.</dd></div>
+    <div><dt>Fix</dt><dd>Add a review step for money, contracts, data deletion and tests, or let people undo or cancel within a stated time.</dd></div>
+  </dl>
+</section>
+
+<section class="sc" id="sc-3-3-7" aria-labelledby="h-337">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.3.7</div><div class="sc-meta"><span class="level">Level A</span><span class="also">new in 2.2</span></div><h3 id="h-337">Redundant Entry</h3></div>
+  <p class="rule">Information the user already entered, or was given, in the same process must be filled in automatically or offered for them to select, rather than typed again. Exceptions: re-entry is essential, needed for security, or the earlier information is no longer valid.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · checkout step 2, billing address</p>
+    <div class="row" id="un-re-seg" role="group" aria-label="Billing step build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">Type it again</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Same as delivery</button>
+    </div>
+    <div class="paper" id="un-re-paper" aria-hidden="true"></div>
+    <div class="row"><span class="chip" id="un-re-chip"></span></div>
+    <p class="status" id="un-re-out" role="status"></p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>&lt;h2&gt;Billing address&lt;/h2&gt;
+&lt;label for="b1"&gt;Address line 1&lt;/label&gt;
+&lt;input id="b1"&gt;  &lt;!-- empty again --&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;h2&gt;Billing address&lt;/h2&gt;
+&lt;label&gt;&lt;input type="checkbox" checked
+  id="same"&gt; Same as delivery address&lt;/label&gt;
+&lt;!-- fields pre-filled from step 1 --&gt;</code></pre></div>
+    </div>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People with memory or cognitive disabilities, and people with motor disabilities for whom every keystroke costs effort.</dd></div>
+    <div><dt>Fix</dt><dd>Carry data forward through the process: pre-fill it, offer a “same as” option, or show earlier answers to pick from.</dd></div>
+  </dl>
+</section>
+
+<section class="sc" id="sc-3-3-8" aria-labelledby="h-338">
+  <div class="sc-head"><div class="sc-num" aria-hidden="true">3.3.8</div><div class="sc-meta"><span class="level">Level AA</span><span class="also">new in 2.2 · bench shared with 3.3.9 (AAA)</span></div><h3 id="h-338">Accessible Authentication (Minimum)</h3></div>
+  <p class="rule">No step of logging in may require a cognitive function test, such as remembering a password, transcribing a code or solving a puzzle, unless there is an alternative method, a mechanism to help (like paste or a password manager), or the test is recognising objects or the user’s own content.</p>
+  <p class="rule"><b>3.3.9 Accessible Authentication (Enhanced), Level AAA</b>, is the same rule with the object-recognition and personal-content exceptions removed.</p>
+  <div class="bench">
+    <p class="bench-title">Bench · sign in to your bank</p>
+    <div class="row" id="un-aa-seg" role="group" aria-label="Login build">
+      <button class="btn" type="button" data-v="fail" aria-pressed="true">No paste + text CAPTCHA</button>
+      <button class="btn" type="button" data-v="obj" aria-pressed="false">Paste + pick the bikes</button>
+      <button class="btn" type="button" data-v="pass" aria-pressed="false">Password manager + passkey</button>
+    </div>
+    <div class="paper" id="un-aa-paper" aria-hidden="true"></div>
+    <div class="row"><button class="btn" type="button" id="un-aa-fill">Fill from password manager</button></div>
+    <div class="verdicts" role="status">
+      <span>3.3.8 Minimum (AA)</span><span class="chip" id="un-aa-c1"></span>
+      <span>3.3.9 Enhanced (AAA)</span><span class="chip" id="un-aa-c2"></span>
+    </div>
+    <p class="status" id="un-aa-out" role="status"></p>
+  </div>
+  <div class="un-code">
+    <p class="bench-title">Pass vs fail code</p>
+    <div class="code2">
+      <div class="f"><h4>Fails</h4><pre><code>&lt;input type="password" id="pw"
+  onpaste="return false"&gt;
+&lt;img src="captcha.png" alt="CAPTCHA"&gt;
+&lt;input id="captcha"&gt;  &lt;!-- no alternative --&gt;</code></pre></div>
+      <div class="p"><h4>Passes</h4><pre><code>&lt;label for="user"&gt;Email&lt;/label&gt;
+&lt;input id="user" autocomplete="username"&gt;
+&lt;label for="pw"&gt;Password&lt;/label&gt;
+&lt;input id="pw" type="password"
+  autocomplete="current-password"&gt;
+&lt;button&gt;Sign in with a passkey&lt;/button&gt;</code></pre></div>
+    </div>
+    <p class="hint">Allowing paste and using correct <code>autocomplete</code> values lets password managers do the remembering. A one-time code sent by text or email passes only if people can paste it or it fills automatically.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Who it helps</dt><dd>People with memory, reading, dyslexia, dyscalculia or other cognitive disabilities, for whom recalling or transcribing strings can be impossible.</dd></div>
+    <div><dt>Fix</dt><dd>Never block paste. Support password managers, passkeys, magic links and OAuth. If you must use a CAPTCHA, offer a non-cognitive alternative.</dd></div>
+  </dl>
+</section>
+
+<ul class="aaa" aria-label="Level AAA in guideline 3.3">
+  <li><b>3.3.5</b><span>Help: context-sensitive help is available.<i>AAA</i><span class="un-fp"><span class="un-f">Fails</span> A tax form asks for a “UTR” with no explanation nearby.</span><span class="un-fp"><span class="un-p">Passes</span> A “What is a UTR and where do I find it?” disclosure beside the field.</span></span></li>
+  <li><b>3.3.6</b><span>Error Prevention (All): every submission of information is reversible, checked or confirmed, not only legal, financial and data ones.<i>AAA</i><span class="un-fp"><span class="un-f">Fails</span> A contact form sends the moment you press Enter, with no review and no edit.</span><span class="un-fp"><span class="un-p">Passes</span> A review screen, or “Message sent. Undo” for a short time afterwards.</span></span></li>
+  <li><b>3.3.9</b><span>Accessible Authentication (Enhanced): no cognitive function test at any login step, with no exception for recognising objects or personal content. Try it in the 3.3.8 bench above.<i>AAA</i><span class="un-fp"><span class="un-f">Fails</span> “Select every photo with a bicycle.”</span><span class="un-fp"><span class="un-p">Passes</span> Passkey, magic link, or a password field that accepts paste and password managers.</span></span></li>
+</ul>
+
+
+
+<footer>
+  <p>Wording here is plain-language paraphrase. For the normative text and exceptions, read each criterion in the <a href="https://www.w3.org/TR/WCAG22/#understandable">WCAG 2.2 specification</a>. <a href="index.html">Back to all principles</a>.</p>
+</footer>
+</main>
+<script src="js/understandable.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* a11yHub · Principle 4 Robust. Loaded after lab.css. Own classes use the "ro-" prefix. */
+
+/* Shared pass/fail code pair (from the page brief) */
+.code2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:600px){.code2{grid-template-columns:1fr 1fr}}
+.code2>div{min-width:0}
+.code2 pre{margin:0;padding:10px 12px;border-radius:10px;background:var(--bg);border-left:4px solid var(--line);overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.45}
+.code2 .f pre{border-left-color:var(--fail)} .code2 .p pre{border-left-color:var(--pass)}
+.code2 h4,.code2 h5{margin:0 0 4px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.code2 .f h5{color:var(--fail)} .code2 .p h5{color:var(--pass)}
+.code2 code,.ro-live code{background:none;padding:0;overflow-wrap:normal}
+
+/* 4.1.1 obsolete entry */
+.ro-obsolete .sc-num{color:var(--muted);text-decoration:line-through;text-decoration-thickness:4px}
+.ro-obs{border-style:dashed;color:var(--muted)}
+.ro-quote{margin:0;padding:12px 16px;border-left:4px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;display:flex;flex-direction:column;gap:6px}
+.ro-quote p:first-child{font-size:18px;font-weight:600}
+.ro-cite{font-size:14px;color:var(--muted)}
+.ro-why{display:flex;flex-direction:column;gap:6px}
+.ro-why ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+
+/* Sub-demo wrapper */
+.ro-sub{display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.ro-subh{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-0.01em;margin:6px 0 0}
+.ro-tag{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--surface);font-family:var(--font-mono);font-size:15px}
+
+/* Accessibility tree panel */
+.ro-tree{margin:0;display:flex;flex-direction:column;gap:4px;font-family:var(--font-mono);font-size:14px}
+.ro-tree div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:6px 10px;background:var(--bg);border-left:4px solid var(--pass);border-radius:0 6px 6px 0}
+.ro-tree div.bad{border-left-color:var(--fail);color:var(--fail)}
+.ro-tree dt{color:var(--muted);font-weight:700}
+.ro-tree div.bad dt{color:inherit}
+.ro-tree dd{margin:0;min-width:0;overflow-wrap:anywhere}
+
+/* Transcript extras */
+.sr li.ro-you{border-left-color:var(--line);color:var(--muted);font-style:italic}
+
+/* Live markup */
+.ro-live summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:600}
+.ro-live pre{margin:0;padding:10px 12px;border-radius:10px;background:var(--bg);overflow-x:auto;font-family:var(--font-mono);font-size:12.5px;line-height:1.45;max-width:100%}
+
+/* Mock stage: identical look across builds */
+.ro-stage{min-height:72px;justify-content:center}
+.ro-stage button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:default}
+
+/* A switch */
+.ro-sw{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:16px;align-self:flex-start}
+.ro-knob{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:var(--surface);border:2px solid var(--muted)}
+.ro-knob::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:left .2s}
+.ro-sw.on .ro-knob{background:var(--accent);border-color:var(--accent)}
+.ro-sw.on .ro-knob::after{left:23px;background:var(--accent-ink)}
+
+/* B fake button */
+.ro-stage .ro-fbtn,.ro-fake{display:inline-flex;align-items:center;align-self:flex-start;min-height:40px;padding:6px 16px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px}
+.ro-msg{font-size:14px;color:var(--pass);font-weight:600;min-height:1.4em}
+
+/* C icon button */
+.ro-tool{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px}
+.ro-stage .ro-ibtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:2px solid var(--ink);border-radius:8px}
+
+/* D disclosure */
+.ro-disc{border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.ro-stage .ro-dhead{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;font-weight:700;font-size:16px}
+.ro-chev{width:10px;height:10px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex:none}
+.ro-dhead.open .ro-chev{transform:rotate(45deg)}
+.ro-panel{padding:0 12px 12px 32px;font-size:15px}
+
+/* 4.1.3 shop */
+.ro-shop{display:flex;flex-direction:column;gap:10px}
+.ro-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.ro-cart{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.ro-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--ink);color:var(--surface);font-family:var(--font-mono);font-size:13px}
+.ro-prod{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px}
+.ro-toast{min-height:40px;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.ro-toast.show{background:var(--pass-bg);color:var(--pass);border:2px solid var(--pass)}
+
+/* 4.1.3 search */
+.ro-search{display:flex;flex-direction:column;gap:8px}
+.ro-q{font-size:14px;color:var(--muted)}
+.ro-count{font-family:var(--font-mono);font-weight:700;font-size:15px}
+.ro-res{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ro-res li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+
+/* 4.1.3 form */
+.ro-form{display:flex;flex-direction:column;gap:6px}
+.ro-flabel{font-size:14px;font-weight:600}
+.ro-field{min-height:40px;border:2px solid var(--muted);border-radius:6px;background:var(--surface)}
+.ro-field.bad{border-color:var(--fail)}
+.ro-err{color:var(--fail);font-weight:700;font-size:14px;min-height:1.4em}
+.ro-err.ro-focused{outline:3px solid var(--accent);outline-offset:2px}
