@@ -373,7 +373,7 @@ country.addEventListener('click', openPicker);
 &lt;p id="email-err"&gt;Error: Enter your
   email address&lt;/p&gt;</code></pre></div>
     </div>
-    <p class="hint">Sufficient techniques include G83, text descriptions for required fields that were not completed, and ARIA21, using <code>aria-invalid</code> to indicate an error field.</p>
+    <p class="hint">Sufficient technique: G83, text descriptions for required fields that were not completed. <code>aria-invalid</code> (ARIA21) is a useful extra, but W3C does not list it as sufficient for 3.3.1.</p>
   </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>Screen reader users, people who cannot distinguish red, and people with cognitive disabilities who need the problem spelled out.</dd></div>
@@ -399,7 +399,7 @@ country.addEventListener('click', openPicker);
   <div class="un-code">
     <p class="bench-title">Pass vs fail code</p>
     <div class="code2">
-      <div class="f"><h4>Fails</h4><pre><code>(&lt;input size="3"&gt;)
+      <div class="f"><h4>Fails · F82</h4><pre><code>(&lt;input size="3"&gt;)
 &lt;input size="3"&gt; -
 &lt;input size="4"&gt;</code></pre></div>
       <div class="p"><h4>Passes</h4><pre><code>&lt;label for="tel"&gt;Mobile number&lt;/label&gt;
@@ -476,7 +476,7 @@ country.addEventListener('click', openPicker);
 &lt;/form&gt;
 &lt;!-- review page: Change details · Confirm and send --&gt;</code></pre></div>
     </div>
-    <p class="hint">Sufficient technique: G98, giving the user a chance to review and correct answers before submitting. A cancellation window or an undo also satisfies the reversible option.</p>
+    <p class="hint">Sufficient technique: G98, giving the user a chance to review and correct answers before submitting. A stated cancellation window, or a way to recover deleted data, also satisfies the reversible option.</p>
   </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>People with motor disabilities who hit the wrong key, people with dyslexia who swap digits, and anyone who is tired or rushed.</dd></div>
@@ -511,7 +511,7 @@ country.addEventListener('click', openPicker);
   </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>People with memory or cognitive disabilities, and people with motor disabilities for whom every keystroke costs effort.</dd></div>
-    <div><dt>Fix</dt><dd>Carry data forward through the process: pre-fill it, offer a “same as” option, or show earlier answers to pick from.</dd></div>
+    <div><dt>Fix</dt><dd>Carry data forward through the process: pre-fill it, offer a “same as” option, or show earlier answers to pick from. Browser autofill alone does not count: the site itself has to supply the earlier answer.</dd></div>
   </dl>
 </section>
 

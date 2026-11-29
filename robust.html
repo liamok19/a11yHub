@@ -39,8 +39,8 @@
   <div class="sc-head"><div class="sc-num" aria-hidden="true">4.1.1</div><div class="sc-meta"><span class="level ro-obs">Obsolete and removed</span><span class="also">was Level A in WCAG 2.0 and 2.1</span></div><h3 id="h-411">Parsing</h3></div>
   <p class="rule">Nothing to test here in WCAG 2.2. Parsing used to require well-formed markup: complete start and end tags, correct nesting, no duplicate attributes and unique IDs. WCAG 2.2 marks it obsolete and removed.</p>
   <blockquote class="ro-quote">
-    <p>“This criterion should be considered as always satisfied for any content using HTML or XML.”</p>
-    <p class="ro-cite">Note on 4.1.1 in <a href="https://www.w3.org/TR/WCAG22/#parsing">WCAG 2.2</a></p>
+    <p>“This criterion no longer has utility and is removed.”</p>
+    <p class="ro-cite">Note on 4.1.1 in <a href="https://www.w3.org/TR/WCAG22/#parsing">WCAG 2.2</a>. The older note calling it “always satisfied” for HTML and XML content was added to WCAG 2.0 and 2.1.</p>
   </blockquote>
   <div class="ro-why">
     <p class="lab">Why it went</p>
@@ -323,6 +323,7 @@ error.textContent =
 
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>Screen reader users, who otherwise never learn that the item was added, the list shrank or the form was rejected. Also screen magnifier users looking elsewhere on the page.</dd></div>
+    <div><dt>Newer techniques</dt><dd>W3C added two in 2026 for announcing a progress bar’s status: ARIA25, using an ARIA live region, and ARIA27, using <code>ariaNotify</code>.</dd></div>
     <div><dt>Fix</dt><dd>Put an empty <code>role="status"</code> (polite) or <code>role="alert"</code> (urgent) container in the page on load and change its text. Keep messages short, and save <code>alert</code> for things that need action now.</dd></div>
   </dl>
 </section>

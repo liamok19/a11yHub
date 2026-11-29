@@ -29,6 +29,8 @@ Page-specific CSS goes ONLY in css/<principle>.css (linked after css/lab.css). A
 - Demos must never trap the user's real keyboard focus or hijack real shortcuts. Simulate with on-screen keys like the sampler does.
 - No external requests except the Google Fonts link already used. No alert/confirm/prompt.
 - The page itself must be accessible: real headings, labels, visible focus, 44px targets, works at 390px wide with no horizontal page scroll, light and dark themes via the tokens.
+- Sources: A11Y.md (github.com/fecarrico/A11Y.md, v2.5.0) and DA11Y.md (github.com/fecarrico/DA11Y.md, v0.2.0) by Felipe A. Carriço are secondary. Rules they mark with † ("A11Y.md rule") go beyond WCAG: show them as advice, never as a WCAG fail. Where they omit WCAG exceptions or are stricter (2.2.1, 2.2.2, 2.3.1, 2.4.2, 2.4.4, 2.5.8, 3.3.8), WCAG wins.
+- Techniques: check IDs against https://www.w3.org/WAI/WCAG22/Techniques/ and its changelog. F4 and F47 were retired in April 2025.
 - Accuracy: base every rule on WCAG 2.2 (https://www.w3.org/TR/WCAG22/) and Understanding docs. Never present a guess as fact. Note 4.1.1 Parsing is obsolete/removed in WCAG 2.2.
 - Footer: plain-language paraphrase notice + link to the spec section for your principle + link back to index.html (copy perceivable.html footer style).
 - Header: same hero pattern as perceivable.html (eyebrow with a11yHub link, h1, lede with SC count, jump nav of guidelines).

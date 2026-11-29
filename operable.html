@@ -545,6 +545,7 @@ pause.onclick = () =&gt; {
     <div class="verdicts">
       <span>2.4.7 Focus Visible (AA)</span><span class="chip" id="fv-c1"></span>
       <span>2.4.13 Focus Appearance (AAA)</span><span class="chip" id="fv-c2"></span>
+      <span>1.4.11 Non-text Contrast (AA), for a ring the site styles</span><span class="chip" id="fv-c3"></span>
     </div>
     <p class="status" id="fv-out" role="status">Focus is on one of these six items, and the site has removed the outline. Press Lose my place, then guess.</p>
     <p class="op-tally" id="fv-tally">Correct guesses · none 0/0 · faint 0/0 · strong 0/0</p>
@@ -828,7 +829,7 @@ addEventListener('devicemotion', e =&gt; {
     <div class="f"><h4>Fails</h4><pre><code>.icon-btn { width: 16px; height: 16px;
             padding: 0; margin: 0 2px; }</code></pre></div>
     <div class="p"><h4>Passes · C42</h4><pre><code>.icon-btn { min-width: 24px; min-height: 24px; }
-/* 44px meets 2.5.5 as well */
+/* 44px meets 2.5.5 as well (C44, added Dec 2025) */
 .icon-btn svg { width: 16px; height: 16px; }</code></pre></div>
   </div>
   <dl class="facts">

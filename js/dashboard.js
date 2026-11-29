@@ -21,7 +21,7 @@
   function load(name){return fetch('data/'+name+'.csv').then(function(r){if(!r.ok)throw new Error(name);return r.text();}).then(parseCSV);}
   function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
   function pill(text){
-    var ok=['Own bench','Code pair','Completed','Live'],warn=['Unverified','None yet'];
+    var ok=['Own bench','Code pair','Completed','Live','Closed'],warn=['Unverified','None yet','Open'];
     return el('span',text,'rd-pill '+(ok.indexOf(text)>-1?'ok':warn.indexOf(text)>-1?'warn':'mid'));
   }
   function fmtDate(s){var d=new Date(s+'T00:00:00Z');return isNaN(d)?s:d.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
@@ -41,7 +41,7 @@
       backlog:items.filter(function(i){return i.status==='Open'&&i.kind==='Backlog';}).length
     };
     Object.keys(k).forEach(function(key){var e=$('k-'+key);if(e)e.textContent=k[key];});
-    $('rd-take').textContent=k.covered+' of '+k.active+' active WCAG 2.2 criteria have a page entry. '+k.code+' have a pass/fail code pair, and '+k.open+' findings still need checking against W3C sources.';
+    $('rd-take').textContent=k.covered+' of '+k.active+' active WCAG 2.2 criteria have a page entry. '+k.code+' have a pass/fail code pair, and '+k.open+(k.open===1?' finding still needs':' findings still need')+' checking against W3C sources.';
 
     /* coverage bars */
     var keys=[['Own bench','c0'],['Shared bench','c1'],['Summary entry','c2'],['Obsolete note','c3']];
@@ -81,11 +81,12 @@
     /* open items */
     function drawItems(){
       var kind=$('rd-kind').value;
-      $('rd-items').replaceChildren.apply($('rd-items'),items.filter(function(i){return !kind||i.kind===kind;}).map(function(i){
+      $('rd-items').replaceChildren.apply($('rd-items'),items.filter(function(i){return !kind||(kind==='Open'?i.status==='Open':i.kind===kind);}).map(function(i){
         var tr=el('tr');
         tr.append(el('td',i.id),el('td',i.principle),el('td',i.sc));
         var kd=el('td');kd.appendChild(pill(i.kind));tr.appendChild(kd);
         tr.append(el('td',i.item),el('td',i.raised_by));
+        var st=el('td');st.appendChild(pill(i.status));tr.append(st,el('td',i.resolution||''));
         return tr;
       }));
     }

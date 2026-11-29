@@ -369,13 +369,14 @@
     var style='none',idx=3,tally={none:[0,0],faint:[0,0],strong:[0,0]};
     var text={
       none:'The outline is gone. Press Lose my place, then tap where you think focus is.',
-      faint:'A 1px dotted outline in a pale colour. Technically visible, so 2.4.7 passes, but it is far too thin and faint for 2.4.13. Can you spot it at a glance?',
+      faint:'A 1px dotted outline in a pale colour. It is visible, so 2.4.7 passes on its own. But an outline the site styles must reach 3:1 contrast under 1.4.11 (AA), and this one is about 1.6:1, so the page still fails AA. It also fails 2.4.13. Can you spot it at a glance?',
       strong:'A 3px outline with clear contrast and a gap around it. That beats a 2px perimeter at 3:1, so it meets 2.4.13 too. Press Lose my place.'
     };
     function paint(){btns.forEach(function(b,i){b.classList.toggle('op-isf',i===idx);b.classList.remove('op-reveal');});}
     function verdict(){
       chip($('fv-c1'),style!=='none',style==='faint'?'Visible, barely':'Pass','Invisible');
       chip($('fv-c2'),style==='strong');
+      chip($('fv-c3'),style==='strong','Pass',style==='none'?'No ring':'Below 3:1');
     }
     function tallyPaint(){say('fv-tally','Correct guesses · none '+tally.none.join('/')+' · faint '+tally.faint.join('/')+' · strong '+tally.strong.join('/'));}
     seg('fv-seg',function(v){style=v;nav.className='op-nav op-fs-'+v;paint();verdict();say('fv-out',text[v]);});

@@ -2,3 +2,6 @@ agent,principle,run_date,status,minutes,tokens,tool_calls,self_check
 Operable agent,Operable,2026-11-28,Completed,10.5,174641,27,"No errors, no sideways scroll at 390px, light and dark"
 Understandable agent,Understandable,2026-11-28,Completed,7.0,109352,14,"No errors, no sideways scroll at 390px"
 Robust agent,Robust,2026-11-28,Completed,6.5,116026,21,"No errors, no sideways scroll at 390px, light and dark"
+W3C update check,All,2026-11-29,Completed,1.6,58562,23,Read-only; no files changed
+Open findings check,All,2026-11-29,Completed,5.1,100512,66,Read-only; no files changed
+A11Y.md and DA11Y.md check,All,2026-11-30,Completed,1.5,85712,15,"Read-only; first attempt stopped at a permission prompt"
