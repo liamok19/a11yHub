@@ -608,7 +608,7 @@ html { scroll-padding-bottom: 136px; }
 </section>
 
 <ul class="aaa" aria-label="Level AAA in guideline 2.4">
-  <li><b>2.4.8</b><span>Location: people can tell where they are within a set of pages.<i>AAA</i><span class="op-fp"><em>Fails:</em> a deep help article with no clue which section it belongs to. <em>Passes:</em> a breadcrumb trail, Home › Help › Travel › Lost property.</span></span></li>
+  <li><b>2.4.8</b><span>Location: people can tell where they are within a set of pages.<i>AAA</i><span class="op-fp"><em>Fails:</em> a deep help article with no clue which section it belongs to. <em>Passes:</em> a breadcrumb trail, Home › Help › Travel › Lost property, with <code>aria-current="page"</code> on the last item (ARIA26).</span></span></li>
   <li><b>2.4.10</b><span>Section Headings: content is organised with headings.<i>AAA</i><span class="op-fp"><em>Fails:</em> a long policy as one wall of text. <em>Passes:</em> each topic starts with its own heading.</span></span></li>
 </ul>
 
@@ -829,7 +829,7 @@ addEventListener('devicemotion', e =&gt; {
     <div class="f"><h4>Fails</h4><pre><code>.icon-btn { width: 16px; height: 16px;
             padding: 0; margin: 0 2px; }</code></pre></div>
     <div class="p"><h4>Passes · C42</h4><pre><code>.icon-btn { min-width: 24px; min-height: 24px; }
-/* 44px meets 2.5.5 as well (C44, added Dec 2025) */
+/* 44px also meets 2.5.5 (AAA): W3C technique C44, which is for 2.5.5 only */
 .icon-btn svg { width: 16px; height: 16px; }</code></pre></div>
   </div>
   <dl class="facts">
