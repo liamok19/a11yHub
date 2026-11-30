@@ -1,5 +1,0 @@
-principle,order,page,built_by,built_on,commit,interactive_benches,code_pairs,technique_ids,lines_of_code,status
-Perceivable,1,perceivable.html,Main session,2026-11-13,8392119,16,0,0,702,Live
-Operable,2,operable.html,Operable agent,2026-11-28,61e1f53,20,20,41,1597,Live
-Understandable,3,understandable.html,Understandable agent,2026-11-28,61e1f53,13,13,11,1018,Live
-Robust,4,robust.html,Robust agent,2026-11-28,61e1f53,7,7,9,750,Live

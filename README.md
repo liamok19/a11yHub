@@ -9,7 +9,6 @@ Hands-on, visual explainers for WCAG 2.2 success criteria. Each criterion gets a
 - `operable.html`: Principle 2, all 34 criteria
 - `understandable.html`: Principle 3, all 21 criteria
 - `robust.html`: Principle 4, 4.1.2 and 4.1.3, plus a note on obsolete 4.1.1
-- `dashboard.html`: agent R&D tracker, reading the CSV files in `data/`
 - `sampler.html`: the original four-criterion lab (contrast, keyboard, focus visible, target size)
 
 Shared styles are in `css/lab.css`. Each principle has its own script in `js/` and, where needed, its own stylesheet in `css/`.
