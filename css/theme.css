@@ -1,4 +1,5 @@
-/* a11yHub theme: bold electric-blue studio look.
+/* a11yHub theme: bold studio look. Principle pages use #0C8DC2, the exact colour-wheel opposite
+   of the home page orange #C2410C (hue 17° to 197°), deepened to #0A77A4 for small text (4.6:1).
    Loaded last on every page, so it restyles lab.css, the per-page sheets and the sampler.
    Layout idea: heavy all-caps headings with a blue lead-in, square corners, dashed blue
    outlines with a folded corner, thin line icons and arrows, dark dotted bands with a
@@ -6,13 +7,16 @@
 :root{
   --bg:#FFFFFF;
   --surface:#FFFFFF;
-  --tint:#F2F4FF;
+  --tint:#EBF7FF;
   --ink:#1A1A1A;
   --muted:#4D4D4D;
-  --line:#142CFE;
-  --accent:#142CFE;
+  --line:#0C8DC2;
+  --accent:#0A77A4;
+  --flare:#0C8DC2;
+  --display-accent:#0C8DC2;
   --accent-ink:#FFFFFF;
-  --brand:#142CFE;
+  --brand:#0A77A4;
+  --brand-bg:linear-gradient(160deg,#0A77A4 0%,#197E58 62%,#197A62 100%);
   --band:#04050F;
   --pass:#0A6638;
   --pass-bg:#DDF3E6;
@@ -24,15 +28,15 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0B0C1A;--surface:#0B0C1A;--tint:#161936;--ink:#F3F4FA;--muted:#C0C4DA;--line:#8C9BFF;
-    --accent:#8C9BFF;--accent-ink:#0B0C1A;--band:#000000;
+    --bg:#0B0C1A;--surface:#0B0C1A;--tint:#10232A;--ink:#F3F4FA;--muted:#C0C4DA;--line:#5ABFFF;
+    --accent:#5ABFFF;--flare:#5ABFFF;--display-accent:#5ABFFF;--accent-ink:#0B0C1A;--band:#000000;
     --pass:#6FDCA3;--pass-bg:#12331F;--fail:#FF9C93;--fail-bg:#3D1614;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0B0C1A;--surface:#0B0C1A;--tint:#161936;--ink:#F3F4FA;--muted:#C0C4DA;--line:#8C9BFF;
-  --accent:#8C9BFF;--accent-ink:#0B0C1A;--band:#000000;
+  --bg:#0B0C1A;--surface:#0B0C1A;--tint:#10232A;--ink:#F3F4FA;--muted:#C0C4DA;--line:#5ABFFF;
+  --accent:#5ABFFF;--flare:#5ABFFF;--display-accent:#5ABFFF;--accent-ink:#0B0C1A;--band:#000000;
   --pass:#6FDCA3;--pass-bg:#12331F;--fail:#FF9C93;--fail-bg:#3D1614;
   color-scheme:dark;
 }
@@ -42,12 +46,12 @@ body{position:relative;overflow-x:clip;background:var(--bg);color:var(--ink)}
 main{padding-bottom:0;gap:72px}
 body.hub main{max-width:1040px}
 h1,h2,h3{font-family:var(--font-display);text-transform:uppercase;letter-spacing:-.01em;font-weight:800}
-.hl{color:var(--accent)}
+.hl{color:var(--display-accent)}
 .serif{font-family:var(--font-serif);font-weight:700}
 
 /* Soft glow at the very top of the page */
 body::before{content:"";position:absolute;z-index:0;top:-90px;left:50%;width:min(560px,90vw);height:200px;transform:translateX(-50%);border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,#4FC3FF 0%,#6D7BFF 45%,#C59BFF 70%,transparent 100%);filter:blur(28px);opacity:.75}
+  background:radial-gradient(closest-side,#578EFF 0%,#3DB2FF 40%,#5EFFDF 70%,transparent 100%);filter:blur(28px);opacity:.75}
 
 /* Skip link */
 .skip{position:absolute;left:12px;top:-80px;z-index:80;padding:10px 16px;background:var(--brand);color:#FFFFFF;font-weight:700;text-decoration:none}
@@ -58,8 +62,8 @@ body::before{content:"";position:absolute;z-index:0;top:-90px;left:50%;width:min
 .site-head.scrolled{background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:var(--line)}
 .site-head .in{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{position:relative;z-index:70;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--font-display);font-weight:800;font-size:26px;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);text-decoration:none}
-.brand b{color:var(--accent);font-weight:800}
-.brand-mark{width:16px;height:16px;border:3px solid var(--accent)}
+.brand b{color:var(--display-accent);font-weight:800}
+.brand-mark{width:16px;height:16px;border:3px solid var(--flare)}
 .nav-toggle{position:relative;z-index:70;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:0;background:transparent;color:var(--accent);cursor:pointer}
 .burger,.burger::before{display:block;width:30px;height:2px;background:currentColor;transition:transform .25s}
 .burger{position:relative;transform:translateY(-6px)}
@@ -121,7 +125,7 @@ html:not(.js) .site-nav a{display:inline-flex;min-height:44px;align-items:center
   background-size:100% 100%,120% 120%,120% 120%,120% 120%,120% 120%,100% 100%;
   background-position:50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,0 0;
   animation:glow 22s ease-in-out infinite alternate}
-.guide,.band{--g1:rgba(20,44,254,.9);--g2:rgba(122,92,255,.85);--g3:rgba(24,200,255,.75);--g4:rgba(197,155,255,.7)}
+.guide,.band{--g1:rgba(22,156,249,.95);--g2:rgba(94,255,223,.75);--g3:rgba(87,142,255,.8);--g4:rgba(35,180,125,.9)}
 @keyframes glow{
   0%{background-position:50% 50%,0% 0%,100% 0%,100% 100%,0% 100%,0 0}
   100%{background-position:50% 50%,100% 60%,0% 70%,0% 20%,100% 30%,0 0}}
@@ -132,13 +136,13 @@ html:not(.js) .site-nav a{display:inline-flex;min-height:44px;align-items:center
 
 /* Criterion sections */
 .sc-head{border-top:1px dashed var(--line);padding-top:30px}
-.sc-num{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;color:var(--accent);font-size:clamp(52px,15vw,96px)}
+.sc-num{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;color:var(--display-accent);font-size:clamp(52px,15vw,96px)}
 .sc h3{font-size:clamp(26px,7vw,40px);line-height:1;color:var(--ink)}
 .level{border:1.5px solid var(--accent);border-radius:0;color:var(--accent);font-family:var(--font-display);font-weight:800}
 .also{color:var(--muted)}
 .rule{font-size:19px}
 .bench{position:relative;border:1px dashed var(--line);border-radius:0;background:var(--surface);padding:22px 20px 40px}
-.bench::after{content:"";position:absolute;right:-1px;bottom:-1px;width:34px;height:34px;background:var(--accent);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.bench::after{content:"";position:absolute;right:-1px;bottom:-1px;width:34px;height:34px;background:var(--flare);clip-path:polygon(100% 0,100% 100%,0 100%)}
 .bench-title{font-family:var(--font-display);font-weight:800;font-size:15px;letter-spacing:.04em;color:var(--accent)}
 .mock,.paper,.status,.sr li,.cell,.step,.transcript{border-radius:0}
 .mock{background:var(--tint);border:0}
@@ -170,7 +174,7 @@ input[type=color]{border-color:var(--accent);border-radius:0}
 .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .principles a,.principles .soon{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:300px;padding:30px 28px 44px;border-radius:0;transform:none}
 .principles a{border:1px dashed var(--line);background:var(--surface);color:var(--accent);transition:background .25s,color .25s}
-.principles a::after{content:"";position:absolute;right:-1px;bottom:-1px;top:auto;width:34px;height:34px;border:0;border-radius:0;background:var(--accent);clip-path:polygon(100% 0,100% 100%,0 100%);transition:background .25s;transform:none}
+.principles a::after{content:"";position:absolute;right:-1px;bottom:-1px;top:auto;width:34px;height:34px;border:0;border-radius:0;background:var(--flare);clip-path:polygon(100% 0,100% 100%,0 100%);transition:background .25s;transform:none}
 .principles .ic{width:56px;height:56px;color:inherit}
 .principles .ic svg{width:100%;height:100%}
 .principles .n{display:none}
@@ -182,7 +186,7 @@ input[type=color]{border-color:var(--accent);border-radius:0}
 /* Scrolling banner, with a pause button (WCAG 2.2.2) */
 .marquee{position:relative;overflow:hidden;padding:8px 0}
 .mq-track{display:flex;width:max-content;animation:mq 32s linear infinite}
-.mq-track span{flex:none;padding-right:.5em;font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(48px,12vw,104px);line-height:1.1;color:var(--accent);white-space:nowrap}
+.mq-track span{flex:none;padding-right:.5em;font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(48px,12vw,104px);line-height:1.1;color:var(--display-accent);white-space:nowrap}
 .marquee.paused .mq-track{animation-play-state:paused}
 .mq-toggle{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 16px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;font-size:15px;cursor:pointer}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -223,16 +227,17 @@ input[type=color]{border-color:var(--accent);border-radius:0}
    #C2410C is used for text (5.2:1 on white); the brighter #F97316 only for shapes and glow.
    Menu and footer use a burnt-orange-to-plum sunset, all at least 5:1 with white text. */
 body.hub{
-  --accent:#C2410C;--line:#C2410C;--tint:#FFF3EB;--brand:#C2410C;--flare:#F97316;
+  --accent:#C2410C;--line:#C2410C;--tint:#FFF3EB;--brand:#C2410C;--flare:#F97316;--display-accent:#C2410C;
   --brand-bg:linear-gradient(160deg,#C2410C 0%,#B4235A 62%,#9A1F3D 100%);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) body.hub{--accent:#FF9A5A;--line:#FF9A5A;--tint:#2A1710;--flare:#FF9A5A}
+  :root:not([data-theme="light"]) body.hub{--accent:#FF9A5A;--line:#FF9A5A;--tint:#2A1710;--flare:#FF9A5A;--display-accent:#FF9A5A}
 }
-:root[data-theme="dark"] body.hub{--accent:#FF9A5A;--line:#FF9A5A;--tint:#2A1710;--flare:#FF9A5A}
+:root[data-theme="dark"] body.hub{--accent:#FF9A5A;--line:#FF9A5A;--tint:#2A1710;--flare:#FF9A5A;--display-accent:#FF9A5A}
 body.hub::before{background:radial-gradient(closest-side,#FFC857 0%,#FF8A3D 40%,#FF5E7E 70%,transparent 100%)}
 body.hub .bench::after,body.hub .principles a::after{background:var(--flare)}
 body.hub .principles a:hover::after,body.hub .principles a:focus-visible::after{background:#FFFFFF}
 body.hub .principles a:hover,body.hub .principles a:focus-visible{background:var(--brand-bg);color:#FFFFFF}
 body.hub .band{--g1:rgba(249,115,22,.95);--g2:rgba(255,94,126,.9);--g3:rgba(255,200,87,.8);--g4:rgba(180,35,90,.9)}
 body.hub .foot-rows a:hover::after,body.hub .foot-rows a:focus-visible::after{color:#C2410C}
+.foot-rows a:hover::after,.foot-rows a:focus-visible::after{color:var(--brand)}
