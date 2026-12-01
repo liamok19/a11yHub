@@ -1,5 +1,6 @@
 /* a11yHub theme: bold studio look. Principle pages use #0C8DC2, the exact colour-wheel opposite
    of the home page orange #C2410C (hue 17° to 197°), deepened to #0A77A4 for small text (4.6:1).
+   Orange is their secondary colour: #F97316 for shapes, #C2410C (5.2:1) wherever it colours text.
    Loaded last on every page, so it restyles lab.css, the per-page sheets and the sampler.
    Layout idea: heavy all-caps headings with a blue lead-in, square corners, dashed blue
    outlines with a folded corner, thin line icons and arrows, dark dotted bands with a
@@ -14,6 +15,9 @@
   --accent:#0A77A4;
   --flare:#0C8DC2;
   --display-accent:#0C8DC2;
+  --second:#C2410C;
+  --second-flare:#F97316;
+  --second-ink:#FFFFFF;
   --accent-ink:#FFFFFF;
   --brand:#0A77A4;
   --brand-bg:linear-gradient(160deg,#0A77A4 0%,#197E58 62%,#197A62 100%);
@@ -29,14 +33,14 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0B0C1A;--surface:#0B0C1A;--tint:#10232A;--ink:#F3F4FA;--muted:#C0C4DA;--line:#5ABFFF;
-    --accent:#5ABFFF;--flare:#5ABFFF;--display-accent:#5ABFFF;--accent-ink:#0B0C1A;--band:#000000;
+    --accent:#5ABFFF;--flare:#5ABFFF;--display-accent:#5ABFFF;--second:#FF9A5A;--second-flare:#FF9A5A;--second-ink:#0B0C1A;--accent-ink:#0B0C1A;--band:#000000;
     --pass:#6FDCA3;--pass-bg:#12331F;--fail:#FF9C93;--fail-bg:#3D1614;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0B0C1A;--surface:#0B0C1A;--tint:#10232A;--ink:#F3F4FA;--muted:#C0C4DA;--line:#5ABFFF;
-  --accent:#5ABFFF;--flare:#5ABFFF;--display-accent:#5ABFFF;--accent-ink:#0B0C1A;--band:#000000;
+  --accent:#5ABFFF;--flare:#5ABFFF;--display-accent:#5ABFFF;--second:#FF9A5A;--second-flare:#FF9A5A;--second-ink:#0B0C1A;--accent-ink:#0B0C1A;--band:#000000;
   --pass:#6FDCA3;--pass-bg:#12331F;--fail:#FF9C93;--fail-bg:#3D1614;
   color-scheme:dark;
 }
@@ -63,7 +67,7 @@ body::before{content:"";position:absolute;z-index:0;top:-90px;left:50%;width:min
 .site-head .in{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{position:relative;z-index:70;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--font-display);font-weight:800;font-size:26px;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);text-decoration:none}
 .brand b{color:var(--display-accent);font-weight:800}
-.brand-mark{width:16px;height:16px;border:3px solid var(--flare)}
+.brand-mark{width:16px;height:16px;border:3px solid var(--second-flare)}
 .nav-toggle{position:relative;z-index:70;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:0;background:transparent;color:var(--accent);cursor:pointer}
 .burger,.burger::before{display:block;width:30px;height:2px;background:currentColor;transition:transform .25s}
 .burger{position:relative;transform:translateY(-6px)}
@@ -110,7 +114,7 @@ html:not(.js) .site-nav a{display:inline-flex;min-height:44px;align-items:center
 .jump a:hover{background:none;color:var(--accent)}
 .jump a b{min-width:2.6em;font-size:.8em;color:var(--accent)}
 .jump a::after{content:"→" / "";margin-left:auto;flex:none;width:40px;height:40px;display:grid;place-items:center;border:1.5px solid var(--accent);border-radius:50%;color:var(--accent);font-family:var(--font-body);font-weight:300;font-size:18px;transition:background .2s,color .2s,transform 0s}
-.jump a:hover::after,.jump a:focus-visible::after{background:var(--accent);color:var(--accent-ink);transform:none}
+.jump a:hover::after,.jump a:focus-visible::after{background:var(--second);border-color:var(--second);color:var(--second-ink);transform:none}
 
 /* Dark dotted bands: guideline openers and the hub band */
 .guide,.band{position:relative;isolation:isolate;border:0;border-radius:0;padding:76px 34px;color:#FFFFFF;text-align:center;align-items:center;gap:14px;background:none;overflow:visible}
@@ -125,7 +129,7 @@ html:not(.js) .site-nav a{display:inline-flex;min-height:44px;align-items:center
   background-size:100% 100%,120% 120%,120% 120%,120% 120%,120% 120%,100% 100%;
   background-position:50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,0 0;
   animation:glow 22s ease-in-out infinite alternate}
-.guide,.band{--g1:rgba(22,156,249,.95);--g2:rgba(94,255,223,.75);--g3:rgba(87,142,255,.8);--g4:rgba(35,180,125,.9)}
+.guide,.band{--g1:rgba(22,156,249,.95);--g2:rgba(249,115,22,.8);--g3:rgba(87,142,255,.8);--g4:rgba(35,180,125,.9)}
 @keyframes glow{
   0%{background-position:50% 50%,0% 0%,100% 0%,100% 100%,0% 100%,0 0}
   100%{background-position:50% 50%,100% 60%,0% 70%,0% 20%,100% 30%,0 0}}
@@ -138,11 +142,11 @@ html:not(.js) .site-nav a{display:inline-flex;min-height:44px;align-items:center
 .sc-head{border-top:1px dashed var(--line);padding-top:30px}
 .sc-num{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;color:var(--display-accent);font-size:clamp(52px,15vw,96px)}
 .sc h3{font-size:clamp(26px,7vw,40px);line-height:1;color:var(--ink)}
-.level{border:1.5px solid var(--accent);border-radius:0;color:var(--accent);font-family:var(--font-display);font-weight:800}
+.level{border:1.5px solid var(--second);border-radius:0;color:var(--second);font-family:var(--font-display);font-weight:800}
 .also{color:var(--muted)}
 .rule{font-size:19px}
 .bench{position:relative;border:1px dashed var(--line);border-radius:0;background:var(--surface);padding:22px 20px 40px}
-.bench::after{content:"";position:absolute;right:-1px;bottom:-1px;width:34px;height:34px;background:var(--flare);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.bench::after{content:"";position:absolute;right:-1px;bottom:-1px;width:34px;height:34px;background:var(--second-flare);clip-path:polygon(100% 0,100% 100%,0 100%)}
 .bench-title{font-family:var(--font-display);font-weight:800;font-size:15px;letter-spacing:.04em;color:var(--accent)}
 .mock,.paper,.status,.sr li,.cell,.step,.transcript{border-radius:0}
 .mock{background:var(--tint);border:0}
@@ -188,6 +192,7 @@ input[type=color]{border-color:var(--accent);border-radius:0}
 .mq-track{display:flex;width:max-content;animation:mq 32s linear infinite}
 .mq-track span{flex:none;padding-right:.5em;font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(48px,12vw,104px);line-height:1.1;color:var(--display-accent);white-space:nowrap}
 .marquee.paused .mq-track{animation-play-state:paused}
+.mq-track i{font-style:normal;color:var(--second)}
 .mq-toggle{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 16px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;font-size:15px;cursor:pointer}
 @keyframes mq{to{transform:translateX(-50%)}}
 
@@ -207,7 +212,7 @@ input[type=color]{border-color:var(--accent);border-radius:0}
 .foot-rows a::after{content:"→" / "";width:40px;height:40px;display:grid;place-items:center;border:1.5px solid #FFFFFF;border-radius:50%;font-weight:300;transition:background .2s,color .2s}
 .foot-rows a:hover::after,.foot-rows a:focus-visible::after{background:#FFFFFF;color:var(--brand)}
 .foot-rows a[aria-current="page"] small::after{content:" · You are here"}
-.foot-note{padding-top:28px;border-top:1.5px solid #FFFFFF;font-family:var(--font-serif);font-weight:600;font-size:clamp(18px,3.4vw,22px);line-height:1.5}
+.foot-note{padding-top:28px;border-top:3px solid var(--second-flare);font-family:var(--font-serif);font-weight:600;font-size:clamp(18px,3.4vw,22px);line-height:1.5}
 .foot-note a{text-underline-offset:3px}
 
 /* Scroll reveal: only added by site.js, never when motion is reduced */
@@ -227,13 +232,13 @@ input[type=color]{border-color:var(--accent);border-radius:0}
    #C2410C is used for text (5.2:1 on white); the brighter #F97316 only for shapes and glow.
    Menu and footer use a burnt-orange-to-plum sunset, all at least 5:1 with white text. */
 body.hub{
-  --accent:#C2410C;--line:#C2410C;--tint:#FFF3EB;--brand:#C2410C;--flare:#F97316;--display-accent:#C2410C;
+  --accent:#C2410C;--line:#C2410C;--tint:#FFF3EB;--brand:#C2410C;--flare:#F97316;--display-accent:#C2410C;--second:#C2410C;--second-flare:#F97316;
   --brand-bg:linear-gradient(160deg,#C2410C 0%,#B4235A 62%,#9A1F3D 100%);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) body.hub{--accent:#FF9A5A;--line:#FF9A5A;--tint:#2A1710;--flare:#FF9A5A;--display-accent:#FF9A5A}
+  :root:not([data-theme="light"]) body.hub{--accent:#FF9A5A;--line:#FF9A5A;--tint:#2A1710;--flare:#FF9A5A;--display-accent:#FF9A5A;--second:#FF9A5A;--second-flare:#FF9A5A;--second-ink:#0B0C1A}
 }
-:root[data-theme="dark"] body.hub{--accent:#FF9A5A;--line:#FF9A5A;--tint:#2A1710;--flare:#FF9A5A;--display-accent:#FF9A5A}
+:root[data-theme="dark"] body.hub{--accent:#FF9A5A;--line:#FF9A5A;--tint:#2A1710;--flare:#FF9A5A;--display-accent:#FF9A5A;--second:#FF9A5A;--second-flare:#FF9A5A;--second-ink:#0B0C1A}
 body.hub::before{background:radial-gradient(closest-side,#FFC857 0%,#FF8A3D 40%,#FF5E7E 70%,transparent 100%)}
 body.hub .bench::after,body.hub .principles a::after{background:var(--flare)}
 body.hub .principles a:hover::after,body.hub .principles a:focus-visible::after{background:#FFFFFF}
