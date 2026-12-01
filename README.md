@@ -11,7 +11,7 @@ Hands-on, visual explainers for WCAG 2.2 success criteria. Each criterion gets a
 - `robust.html`: Principle 4, 4.1.2 and 4.1.3, plus a note on obsolete 4.1.1
 - `sampler.html`: the original four-criterion lab (contrast, keyboard, focus visible, target size)
 
-Shared styles are in `css/lab.css`, with the site-wide look (header, colours, type, tiles, footer) layered on top in `css/theme.css`; `js/site.js` runs the mobile menu and scroll reveal. Each principle has its own script in `js/` and, where needed, its own stylesheet in `css/`.
+Shared styles are in `css/lab.css`, with the site-wide look (header, full-screen menu, colours, type, dashed cards, dotted bands, banner, footer) layered on top in `css/theme.css`; `js/site.js` runs the menu, the banner's pause button and the scroll reveal. Each principle has its own script in `js/` and, where needed, its own stylesheet in `css/`.
 
 The brief each principle agent follows is in `docs/agent-brief.md`.
 

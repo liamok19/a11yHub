@@ -6,7 +6,7 @@
 <title>WCAG Perceivable Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Outfit:wght@600;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/lab.css">
 <link rel="stylesheet" href="css/theme.css">
 <script>document.documentElement.classList.add("js")</script>
@@ -14,15 +14,16 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="in">
-  <a class="brand" href="index.html"><i aria-hidden="true"></i>a11yHub</a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-  <nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="perceivable.html" aria-current="page">Perceivable</a></li><li><a href="operable.html">Operable</a></li><li><a href="understandable.html">Understandable</a></li><li><a href="robust.html">Robust</a></li><li class="cta"><a href="sampler.html">Try the sampler</a></li></ul></nav>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>a11y<b>hub</b></span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="vh">Menu</span><span class="burger" aria-hidden="true"></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="perceivable.html" aria-current="page">Perceivable</a></li><li><a href="operable.html">Operable</a></li><li><a href="understandable.html">Understandable</a></li><li><a href="robust.html">Robust</a></li><li><a href="sampler.html">Sampler</a></li></ul></nav>
 </div></header>
 <main id="main">
 
 <header class="hero">
   <p class="eyebrow"><a href="index.html">a11yHub</a> · WCAG 2.2 · Principle 1</p>
-  <h1>Perceivable</h1>
+  <span class="hero-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="1.5"/></svg></span>
+  <h1><span class="hl">Principle 1</span> Perceivable</h1>
   <p class="lede">If someone cannot see it, hear it or otherwise take it in, it does not exist for them. This principle has 29 criteria in four guidelines. Every level A and AA criterion below has a bench to try.</p>
   <nav aria-label="Guidelines on this page">
     <ul class="jump">
@@ -449,8 +450,16 @@
   <li><b>1.4.9</b><span>Images of Text (No Exception): only for pure decoration or where essential.<i>AAA</i></span></li>
 </ul>
 
-<footer>
-  <p>Wording here is plain-language paraphrase. For the normative text and exceptions, read each criterion in the <a href="https://www.w3.org/TR/WCAG22/#perceivable">WCAG 2.2 specification</a>. <a href="index.html">Back to all principles</a>.</p>
+<section class="marquee" aria-label="Scrolling banner">
+  <div class="mq-track" aria-hidden="true"><span>See it → Break it → Fix it → </span><span>See it → Break it → Fix it → </span></div>
+  <button class="mq-toggle" type="button">Pause banner</button>
+</section>
+
+<footer class="site-foot">
+  <p class="foot-cta">Make it work<br>for everyone.</p>
+  <a class="arrow-link" href="sampler.html">Try the sampler</a>
+  <ul class="foot-rows" aria-label="All principles"><li><a href="perceivable.html" aria-current="page"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="1.5"/></svg></span><span><b>Perceivable</b><small>29 criteria · see, hear, take in</small></span></a></li><li><a href="operable.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 10v24l6-5.5 4.5 10 5-2.2-4.5-10H35L16 10z"/><path d="M9 7l3 3M6 15h4M14 4v4"/></svg></span><span><b>Operable</b><small>34 criteria · keyboard, pointer, time</small></span></a></li><li><a href="understandable.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 36h10M20 42h8"/><path d="M24 6a12 12 0 0 0-7 21.7c1.2.9 2 2.3 2 3.8V36h10v-4.5c0-1.5.8-2.9 2-3.8A12 12 0 0 0 24 6z"/></svg></span><span><b>Understandable</b><small>21 criteria · read, predict, recover</small></span></a></li><li><a href="robust.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 14L6 24l10 10M32 14l10 10-10 10M28 8l-8 32"/></svg></span><span><b>Robust</b><small>2 active criteria · assistive technology</small></span></a></li></ul>
+  <p class="foot-note">Wording here is plain-language paraphrase. For the normative text and exceptions, read each criterion in the <a href="https://www.w3.org/TR/WCAG22/#perceivable">WCAG 2.2 specification</a>. <a href="index.html">Back to all principles</a>.</p>
 </footer>
 </main>
 <script src="js/perceivable.js"></script>
