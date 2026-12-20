@@ -33,4 +33,4 @@ Then open <http://localhost:8000>. You can also open `index.html` directly in a 
 - [x] Operable
 - [x] Understandable
 - [x] Robust
-- [ ] Add pass vs fail code snippets to Perceivable, to match the other principles
+- [x] Add pass vs fail code snippets to Perceivable, to match the other principles
