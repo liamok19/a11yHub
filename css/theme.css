@@ -64,6 +64,8 @@ body::before{content:"";position:absolute;z-index:0;top:-90px;left:50%;width:min
 /* Header */
 .site-head{position:sticky;top:0;z-index:50;background:transparent;transition:background .25s,border-color .25s;border-bottom:1px dashed transparent}
 .site-head.scrolled{background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:var(--line)}
+/* backdrop-filter makes the header the containing block for the fixed menu, which then shrank to the header's height once the page had scrolled. Drop it while the menu is open so the menu fills the screen. */
+.menu-open .site-head{-webkit-backdrop-filter:none;backdrop-filter:none;background:transparent;border-bottom-color:transparent}
 .site-head .in{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{position:relative;z-index:70;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--font-display);font-weight:800;font-size:26px;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);text-decoration:none}
 .brand b{color:var(--display-accent);font-weight:800}
