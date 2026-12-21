@@ -27,7 +27,7 @@ Page-specific CSS goes ONLY in css/<principle>.css (linked after css/lab.css). A
 - Do NOT edit lab.css, index.html, README.md, perceivable.*, sampler.html. Do NOT git commit, push or delete anything.
 - SAFETY: never produce real flashing, strobing or fast-blinking content (2.3.x especially). Represent flashes statically or as a slow, labelled, low-contrast simulation (max 1 change per second), and always respect prefers-reduced-motion.
 - Demos must never trap the user's real keyboard focus or hijack real shortcuts. Simulate with on-screen keys like the sampler does.
-- No external requests except the Google Fonts link already used. No alert/confirm/prompt.
+- No external requests except the Google Fonts link already used and the Umami analytics script loaded by js/analytics.js. Every page includes js/analytics.js after js/site.js. No alert/confirm/prompt.
 - The page itself must be accessible: real headings, labels, visible focus, 44px targets, works at 390px wide with no horizontal page scroll, light and dark themes via the tokens.
 - Sources: A11Y.md (github.com/fecarrico/A11Y.md, v2.5.0) and DA11Y.md (github.com/fecarrico/DA11Y.md, v0.2.0) by Felipe A. Carriço are secondary. Rules they mark with † ("A11Y.md rule") go beyond WCAG: show them as advice, never as a WCAG fail. Where they omit WCAG exceptions or are stricter (2.2.1, 2.2.2, 2.3.1, 2.4.2, 2.4.4, 2.5.8, 3.3.8), WCAG wins.
 - Techniques: check IDs against https://www.w3.org/WAI/WCAG22/Techniques/ and its changelog. F4 and F47 were retired in April 2025.
