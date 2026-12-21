@@ -147,3 +147,5 @@
 .op-score span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
 @media (prefers-reduced-motion:reduce){.op-map-in{transition:none}.op-key:active{transform:none}}
+/* Wrap long lines so no code block needs its own scrollbar (axe: scrollable-region-focusable) */
+.code2 pre{white-space:pre-wrap;overflow-wrap:anywhere}

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Outfit:wght@600;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/lab.css">
+<link rel="stylesheet" href="css/perceivable.css">
 <link rel="stylesheet" href="css/theme.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -58,7 +59,18 @@
     </div>
     <label class="check" for="alt-off"><input type="checkbox" id="alt-off">Turn the screen off, like a blind shopper</label>
     <p class="lab">A screen reader announces:</p>
-    <ol class="sr" id="alt-sr" role="status"></ol>
+    <div role="status"><ol class="sr" id="alt-sr"></ol></div>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F65</h4><pre><code>&lt;img src="checkout.svg"&gt;
+&lt;button&gt;
+  &lt;svg viewBox="0 0 24 24"&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre></div>
+    <div class="p"><h4>Passes · H37</h4><pre><code>&lt;img src="checkout.svg" alt="Secure checkout"&gt;
+&lt;button aria-label="Close"&gt;
+  &lt;svg aria-hidden="true" …&gt;…&lt;/svg&gt;
+&lt;/button&gt;
+&lt;img src="swirl.png" alt=""&gt;</code></pre></div>
   </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>Blind and low-vision people, and anyone whose images fail to load.</dd></div>
@@ -105,6 +117,17 @@
     <li><b>1.2.8</b><span>A full text alternative for all prerecorded video.<i>AAA</i></span></li>
     <li><b>1.2.9</b><span>A live text alternative for live audio-only content.<i>AAA</i></span></li>
   </ul>
+  <div class="code2">
+    <div class="f"><h4>Fails</h4><pre><code>&lt;video src="safety.mp4" controls
+       autoplay muted&gt;&lt;/video&gt;</code></pre></div>
+    <div class="p"><h4>Passes · G87</h4><pre><code>&lt;video src="safety.mp4" controls&gt;
+  &lt;track kind="captions" srclang="en"
+         src="safety.en.vtt" default&gt;
+  &lt;track kind="descriptions" srclang="en"
+         src="safety.desc.vtt"&gt;
+&lt;/video&gt;
+&lt;a href="safety-transcript.html"&gt;Transcript&lt;/a&gt;</code></pre></div>
+  </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>Deaf, hard-of-hearing, blind and deafblind people, plus anyone watching on mute on the train.</dd></div>
     <div><dt>Fix</dt><dd>Caption every video. Script it so the speech names what is shown, or add a description track. Publish the transcript.</dd></div>
@@ -134,7 +157,15 @@
       <div style="font-weight:600;font-size:14px">Email for updates</div><div class="fake-in">you@example.com</div>
     </div>
     <p class="lab">What a screen reader user can navigate by</p>
-    <ol class="sr" id="st-sr" role="status"></ol>
+    <div role="status"><ol class="sr" id="st-sr"></ol></div>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F2</h4><pre><code>&lt;div class="big-bold"&gt;Delivery&lt;/div&gt;
+&lt;span&gt;Email&lt;/span&gt;
+&lt;input type="email"&gt;</code></pre></div>
+    <div class="p"><h4>Passes · H42</h4><pre><code>&lt;h2&gt;Delivery&lt;/h2&gt;
+&lt;label for="em"&gt;Email&lt;/label&gt;
+&lt;input id="em" type="email"&gt;</code></pre></div>
   </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>Screen reader users, who jump between headings, lists and fields the way sighted people skim.</dd></div>
@@ -157,6 +188,15 @@
     </div>
     <div class="row"><button class="btn" type="button" id="sq-play">Read it aloud</button></div>
     <p class="status" id="sq-out" role="status">On screen the recipe reads 1, 2, 3, 4. Press Read it aloud to hear the order in the code.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F1</h4><pre><code>&lt;!-- Step 2 comes first in the code --&gt;
+&lt;div style="order:2"&gt;2. Mix&lt;/div&gt;
+&lt;div style="order:1"&gt;1. Weigh&lt;/div&gt;</code></pre></div>
+    <div class="p"><h4>Passes · C27</h4><pre><code>&lt;ol&gt;
+  &lt;li&gt;Weigh&lt;/li&gt;
+  &lt;li&gt;Mix&lt;/li&gt;
+&lt;/ol&gt;</code></pre></div>
   </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>Screen reader and keyboard users, and people who turn off styles or use reader mode.</dd></div>
@@ -184,6 +224,12 @@
     </div>
     <p class="lab" id="se-result" role="status"></p>
   </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F14</h4><pre><code>&lt;p&gt;Press the round button
+   on the right to continue.&lt;/p&gt;</code></pre></div>
+    <div class="p"><h4>Passes · G96</h4><pre><code>&lt;p&gt;Press &lt;strong&gt;Continue&lt;/strong&gt;,
+   the round button on the right.&lt;/p&gt;</code></pre></div>
+  </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>Blind and colour-blind people, and anyone whose screen lays things out differently from yours.</dd></div>
     <div><dt>Fix</dt><dd>Refer to controls by their label first. Add the visual cue as a bonus, never as the only clue.</dd></div>
@@ -205,6 +251,16 @@
     <div class="row"><button class="btn" type="button" id="or-rot">Rotate the phone</button></div>
     <p class="status" id="or-out" role="status">The phone is upright. Rotate it to landscape, the way it sits on a mount.</p>
   </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F97</h4><pre><code>@media (orientation: portrait) {
+  main { display: none; }
+  .rotate-msg { display: block; }
+}</code></pre></div>
+    <div class="p"><h4>Passes</h4><pre><code>/* Same content, re-laid out */
+@media (orientation: portrait) {
+  .cols { flex-direction: column; }
+}</code></pre></div>
+  </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>People whose device is mounted in one position, and people who need landscape for larger text.</dd></div>
     <div><dt>Fix</dt><dd>Do not lock orientation in the app manifest or with CSS. Let the layout respond.</dd></div>
@@ -223,6 +279,17 @@
     <div class="mock" id="ip-form" aria-hidden="true"></div>
     <div class="row"><button class="btn" type="button" id="ip-fill">Use my saved details</button><button class="btn" type="button" id="ip-clear">Clear</button></div>
     <p class="status" id="ip-out" role="status">Press Use my saved details and see what the browser can do.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F107</h4><pre><code>&lt;label for="n"&gt;Name&lt;/label&gt;
+&lt;input id="n" autocomplete="off"&gt;
+&lt;label for="t"&gt;Phone&lt;/label&gt;
+&lt;input id="t" autocomplete="email"&gt;</code></pre></div>
+    <div class="p"><h4>Passes · H98</h4><pre><code>&lt;label for="n"&gt;Name&lt;/label&gt;
+&lt;input id="n" autocomplete="name"&gt;
+&lt;label for="t"&gt;Phone&lt;/label&gt;
+&lt;input id="t" type="tel"
+       autocomplete="tel"&gt;</code></pre></div>
   </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>People with memory, dexterity or reading difficulties, for whom typing an address is slow or error-prone.</dd></div>
@@ -253,6 +320,12 @@
     </div>
     <p class="lab" id="co-out" role="status"></p>
   </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F73</h4><pre><code>a { color: #0b57d0;
+    text-decoration: none; }</code></pre></div>
+    <div class="p"><h4>Passes</h4><pre><code>a { color: #0b57d0;
+    text-decoration: underline; }</code></pre></div>
+  </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>About 1 in 12 men and 1 in 200 women have a colour vision deficiency. Also anyone printing in black and white.</dd></div>
     <div><dt>Fix</dt><dd>Add a label or icon to status colours. Underline links in body text. Mark form errors with text.</dd></div>
@@ -274,6 +347,16 @@
     </div>
     <div class="row"><button class="btn" type="button" id="au-load">Load the page</button></div>
     <p class="status" id="au-out" role="status">This demo makes no sound. The bars stand in for music that starts by itself.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F23</h4><pre><code>&lt;audio src="theme.mp3"
+       autoplay loop&gt;&lt;/audio&gt;</code></pre></div>
+    <div class="p"><h4>Passes · G170</h4><pre><code>&lt;audio id="theme" src="theme.mp3"
+       controls&gt;&lt;/audio&gt;
+&lt;!-- or, if it must autoplay --&gt;
+&lt;button aria-pressed="true"&gt;
+  Pause background music
+&lt;/button&gt;</code></pre></div>
   </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>Screen reader users, who cannot hear their software over the music, and people who are easily distracted.</dd></div>
@@ -312,6 +395,12 @@
     </div>
     <label class="check" for="c-glare"><input type="checkbox" id="c-glare">Simulate sun glare on the screen</label>
   </div>
+  <div class="code2">
+    <div class="f"><h4>Fails</h4><pre><code>/* #999 on white: 2.8:1 */
+p { color: #999; background: #fff; }</code></pre></div>
+    <div class="p"><h4>Passes · G18</h4><pre><code>/* #595959 on white: 7:1 */
+p { color: #595959; background: #fff; }</code></pre></div>
+  </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>People with low vision or colour vision deficiency, and anyone reading a phone outdoors.</dd></div>
     <div><dt>Fix</dt><dd>Darken the text until the ratio reads 4.5:1 or more. Logos and disabled controls are exempt.</dd></div>
@@ -331,6 +420,13 @@
     <div class="field"><label for="rz-size">Text size: <span id="rz-v">100</span>%</label><input type="range" id="rz-size" min="100" max="200" step="10" value="100"></div>
     <div class="row" role="status"><span class="chip" id="rz-chip"></span><span class="hint" id="rz-out"></span></div>
   </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F94</h4><pre><code>html { font-size: 1.2vw; }
+/* Browser zoom barely changes it */</code></pre></div>
+    <div class="p"><h4>Passes · C14</h4><pre><code>html { font-size: 100%; }
+h1   { font-size: 2em; }
+p    { font-size: 1rem; }</code></pre></div>
+  </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>People with low vision who do not use a magnifier, including many older readers.</dd></div>
     <div><dt>Fix</dt><dd>Size text in <code>rem</code>, let containers grow, and never set a fixed height on something that holds text.</dd></div>
@@ -349,6 +445,13 @@
     <div class="field"><label for="it-zoom">Zoom: <span id="it-v">100</span>%</label><input type="range" id="it-zoom" min="100" max="400" step="25" value="200"></div>
     <label class="check" for="it-hc"><input type="checkbox" id="it-hc">Switch to my high-contrast colours</label>
     <p class="hint">The image blurs as it grows and ignores colour preferences. The real text stays sharp and adapts.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails</h4><pre><code>&lt;img src="sale-banner.png"
+     alt="Summer sale, 30% off"&gt;</code></pre></div>
+    <div class="p"><h4>Passes · C22</h4><pre><code>&lt;p class="banner"&gt;Summer sale,
+  &lt;strong&gt;30% off&lt;/strong&gt;&lt;/p&gt;
+&lt;!-- Font and backdrop come from CSS --&gt;</code></pre></div>
   </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>People who zoom, change fonts or colours, or use a screen reader or translation tool.</dd></div>
@@ -371,6 +474,14 @@
     <div class="field"><label for="rf-zoom">Browser zoom: <span id="rf-v">100</span>%</label><input type="range" id="rf-zoom" min="100" max="400" step="50" value="100"></div>
     <div class="row" role="status"><span class="chip" id="rf-chip"></span><span class="hint" id="rf-out"></span></div>
   </div>
+  <div class="code2">
+    <div class="f"><h4>Fails</h4><pre><code>.page { width: 1024px; }
+.cols { display: flex; }</code></pre></div>
+    <div class="p"><h4>Passes · C32</h4><pre><code>.page { max-width: 64rem; }
+.cols { display: grid; gap: 1rem;
+  grid-template-columns:
+    repeat(auto-fit, minmax(16rem, 1fr)); }</code></pre></div>
+  </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>People with low vision who zoom heavily. Scrolling sideways on every line makes reading exhausting.</dd></div>
     <div><dt>Fix</dt><dd>Use flexible grids, <code>max-width</code> and media queries. Tables, maps and diagrams are exempt.</dd></div>
@@ -388,6 +499,12 @@
     </div>
     <div class="field"><label for="nt-str">Border and icon strength</label><input type="range" id="nt-str" min="0" max="100" value="12"></div>
     <div class="row" role="status"><span class="ratio"><output id="nt-ratio" for="nt-str">1.2:1</output></span><span class="chip" id="nt-chip"></span></div>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails</h4><pre><code>/* #ddd border on white: 1.4:1 */
+input { border: 1px solid #ddd; }</code></pre></div>
+    <div class="p"><h4>Passes</h4><pre><code>/* #767676 border on white: 4.5:1 */
+input { border: 1px solid #767676; }</code></pre></div>
   </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>People with low vision, who otherwise cannot tell where a field is or what state a toggle is in.</dd></div>
@@ -407,6 +524,15 @@
     <div class="paper sp broken" id="sp-box" aria-hidden="true"><p>Your parcel is out for delivery and should arrive before noon.</p><p>Someone must be home to sign for it. Reply HOLD to collect it instead.</p></div>
     <label class="check" for="sp-on"><input type="checkbox" id="sp-on">Apply the reader’s text spacing</label>
     <div class="row" role="status"><span class="chip" id="sp-chip"></span><span class="hint" id="sp-out"></span></div>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F104</h4><pre><code>.card h3 { height: 24px;
+  overflow: hidden; }
+button { height: 40px;
+  white-space: nowrap; }</code></pre></div>
+    <div class="p"><h4>Passes · C36</h4><pre><code>.card h3 { min-height: 24px; }
+button { min-height: 40px;
+  padding-block: .5em; }</code></pre></div>
   </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>People with dyslexia or low vision, many of whom read far better with looser text.</dd></div>
@@ -436,6 +562,18 @@
     </div>
     <p class="hint" id="tt-out">Press Rules. The flaky tooltip covers the fields below and vanishes before you can finish reading.</p>
     <p class="hint">W3C failure F114 (added November 2026): content on hover or focus that cannot be dismissed without moving the pointer or the keyboard focus.</p>
+  </div>
+  <div class="code2">
+    <div class="f"><h4>Fails · F95</h4><pre><code>.tip { display: none; }
+.trigger:hover + .tip {
+  display: block; }
+/* Gone when the pointer moves to it */</code></pre></div>
+    <div class="p"><h4>Passes · SCR39</h4><pre><code>.trigger:hover + .tip,
+.trigger:focus + .tip,
+.tip:hover { display: block; }
+/* plus JS: Esc hides it */
+onkeydown = e =&gt; e.key === 'Escape'
+  &amp;&amp; hideTip();</code></pre></div>
   </div>
   <dl class="facts">
     <div><dt>Who it helps</dt><dd>People using screen magnifiers, who must move the pointer across the tooltip to read it, and slower readers.</dd></div>
