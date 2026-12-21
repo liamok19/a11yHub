@@ -31,7 +31,7 @@ Then open <http://localhost:8000>. You can also open `index.html` directly in a 
 
 The site uses [Umami](https://umami.is), which is free on the Hobby plan, cookieless and collects no personal data, so no cookie banner is needed. Visitors with Do Not Track on are not counted, and only the live site at `liamok19.github.io` is counted.
 
-To switch it on, create a free Umami Cloud account, add the website, and paste its Website ID into `WEBSITE_ID` at the top of `js/analytics.js`. Until then the script does nothing and makes no requests.
+The Umami Website ID is set in `WEBSITE_ID` at the top of `js/analytics.js`. Clear it to switch analytics off; with it empty the script does nothing and makes no requests.
 
 Besides page views, `js/analytics.js` sends three custom events, each with `page`, `sc` (for example `2.5.8`) and `name`:
 

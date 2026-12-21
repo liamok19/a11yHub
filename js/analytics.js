@@ -9,7 +9,7 @@
 */
 (function(){
   "use strict";
-  var WEBSITE_ID='';                                   // e.g. '1a2b3c4d-....' from Umami > Websites > Edit
+  var WEBSITE_ID='763bc62c-652d-49bd-8ef0-2051931a8f13';                                 // e.g. '1a2b3c4d-....' from Umami > Websites > Edit
   var SCRIPT_SRC='https://cloud.umami.is/script.js';   // change if you self-host Umami
   var DOMAINS='liamok19.github.io';                    // only count the live site, not local copies
 
